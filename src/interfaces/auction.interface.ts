@@ -14,5 +14,5 @@ export interface AuctionDTO {
 }
 
 export interface CreateAuctionDTO extends Omit<AuctionDTO, 'createdAt' | 'updatedAt' | 'user' | 'releaseDate' | 'status' | 'id'> {
-  userId: string
+  // userId: string
 }
