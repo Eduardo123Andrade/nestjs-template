@@ -1,4 +1,4 @@
-import { ActiveUserDTO, CreateAuctionDTO } from '@/interfaces'
+import { CreateAuctionDTO } from '@/interfaces'
 import { CreateAuctionSchema } from '@/schemas'
 import { validationWrapper } from '@/utils'
 

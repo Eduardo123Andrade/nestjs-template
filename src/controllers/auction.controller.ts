@@ -1,7 +1,7 @@
 import { AuctionDTO } from '@/interfaces'
 import { AuctionService } from '@/services'
 import { HttpStatusCode } from '@/utils'
-import { validateCreateAuctionSchemaBody } from '@/validations'
+import { validateCancelAuctionSchemaBody, validateCreateAuctionSchemaBody } from '@/validations'
 import { AuctionView } from '@/view'
 import { FastifyReply, FastifyRequest } from 'fastify'
 
@@ -12,12 +12,24 @@ const create = async (request: FastifyRequest, reply: FastifyReply): Promise<Auc
 
   const cleanData = AuctionView.createAuctionView(result)
 
-  return reply.status(HttpStatusCode.OK).send({
+  return reply.status(HttpStatusCode.CREATED).send({
     message: 'Leilão criado com sucesso',
     data: cleanData,
   })
 }
 
+const cancel = async (request: FastifyRequest, reply: FastifyReply) => {
+  const { auctionId } = validateCancelAuctionSchemaBody(request.body)
+  const { sub: userId } = request.user
+
+  await AuctionService.cancelAuction(auctionId, userId)
+
+  return reply.status(HttpStatusCode.OK).send({
+    message: 'Auction cancelled',
+  })
+}
+
 export const AuctionController = {
   create,
+  cancel,
 }

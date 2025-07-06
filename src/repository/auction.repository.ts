@@ -22,6 +22,37 @@ const create = async (createData: CreateAuctionDTO, userId: string): Promise<Auc
   return auction
 }
 
+const findAuctionById = async (auctionId: string, includeUser = false): Promise<AuctionDTO | null> => {
+  const result = await prisma.auction.findFirst({
+    where: {
+      id: auctionId,
+    },
+    include: {
+      status: true,
+      user: includeUser,
+    },
+  })
+
+  return result
+}
+
+const cancelAuction = async (auctionId: string): Promise<boolean> => {
+  const status = await AuctionStatusRepository.getStatusByDescription(AuctionStatus.CANCELLED)
+
+  const result = await prisma.auction.update({
+    where: {
+      id: auctionId,
+    },
+    data: {
+      statusId: status.id,
+    },
+  })
+
+  return !!result
+}
+
 export const AuctionRepository = {
   create,
+  findAuctionById,
+  cancelAuction,
 }

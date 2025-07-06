@@ -2,12 +2,14 @@ import { AuctionStatus } from '@/types'
 import { AuctionStatusDTO } from './auction-status.interface'
 import { UserDto } from './user.interface'
 
+interface _UserDto extends Omit<UserDto, 'status'> {}
+
 export interface AuctionDTO {
   id: string
   title: string
   description: string
   status: AuctionStatusDTO
-  user?: UserDto
+  user?: _UserDto
   releaseDate?: Date | null
   finishDate?: Date | null
   createdAt: Date
