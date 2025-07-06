@@ -1,4 +1,3 @@
-export * from './user.repository'
-export * from './active-user.repository'
-export * from './auth.repository'
-export * from './auction.repository'
+export * from './user'
+export * from './auth'
+export * from './auction'
