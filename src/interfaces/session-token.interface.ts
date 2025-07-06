@@ -1,8 +1,7 @@
-export interface SessionTokenDTO {
-  id: string
+import { BaseEntity } from './base-entity.interface'
+
+export interface SessionTokenDTO extends BaseEntity {
   token: string
   userId: string
   isValid: boolean
-  createdAt: Date
-  updatedAt: Date
 }

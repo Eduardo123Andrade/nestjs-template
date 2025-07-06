@@ -1,19 +1,17 @@
 import { AuctionStatus } from '@/types'
-import { AuctionStatusDTO } from './auction-status.interface'
+import { AuctionStatusDTO } from './status/auction-status.interface'
 import { UserDto } from './user.interface'
+import { BaseEntity } from './base-entity.interface'
 
 interface _UserDto extends Omit<UserDto, 'status'> {}
 
-export interface AuctionDTO {
-  id: string
+export interface AuctionDTO extends BaseEntity {
   title: string
   description: string
   status: AuctionStatusDTO
   user?: _UserDto
   releaseDate: Date
   finishDate: Date
-  createdAt: Date
-  updatedAt: Date
 }
 
 export interface CreateAuctionDTO extends Pick<AuctionDTO, 'title' | 'description' | 'releaseDate' | 'finishDate'> {}

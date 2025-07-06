@@ -1,18 +1,15 @@
 import { UserStatus } from '@/types'
-import { UserStatusDTO } from './user-status.interface'
+import { UserStatusDTO } from './status/user-status.interface'
+import { BaseEntity } from './base-entity.interface'
 
-export interface UserDto {
-  id: string
+export interface UserDto extends BaseEntity {
   email: string
   name: string
   password: string
   cpf: string
   phone: string
   status: UserStatusDTO
-  // status: UserStatus
   birthdate: Date
-  createdAt: Date
-  updatedAt: Date
 }
 
 export interface CreateUserDto extends Omit<UserDto, 'id' | 'createdAt' | 'updatedAt' | 'status'> {
