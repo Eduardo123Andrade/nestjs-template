@@ -1,3 +1,3 @@
 export { validateCreateAuctionSchemaBody } from './create-auction.validation'
-export { validateCancelAuctionSchemaBody } from './cancel-auction.validation'
+export { validateChanceAuctionStatusSchemaBody } from './change-auction-status.validation'
 export { validateEditAuctionSchemaBody } from './edit-auction.validation'

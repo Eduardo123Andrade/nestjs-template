@@ -1,3 +1,3 @@
 export { CreateAuctionSchema } from './create-auction.schema'
-export { CancelAuctionSchema } from './cancel-auction.schema'
+export { ChangeAuctionSchema } from './change-auction-status.schema'
 export { EditAuctionSchema } from './edit-auction.schema'

@@ -1,5 +1,5 @@
 import { z } from 'zod'
 
-export const CancelAuctionSchema = z.object({
+export const ChangeAuctionSchema = z.object({
   auctionId: z.string().uuid('ID inválido'),
 })

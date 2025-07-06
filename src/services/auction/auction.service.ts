@@ -74,9 +74,25 @@ const edit = async (data: UpdateAuctionDTO, userId: string) => {
   return result
 }
 
+const publish = async (auctionId: string, userId: string): Promise<AuctionDTO> => {
+  await getAuctionOrThrowException(
+    { auctionId, userId },
+    {
+      statusMessage: "Auction can't be published, cause the status is different to 'ACTIVE'",
+      wrongUserMessage: 'User not allowed to edit this auction',
+    },
+  )
+  // TODO - validar a quantidade de itens a leiloados
+
+  const result = await AuctionRepository.publish(auctionId)
+
+  return result
+}
+
 export const AuctionService = {
   create,
   edit,
   findById,
   cancelAuction,
+  publish,
 }

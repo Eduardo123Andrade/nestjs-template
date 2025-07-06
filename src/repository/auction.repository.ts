@@ -68,9 +68,29 @@ const edit = async (data: UpdateAuctionDTO): Promise<AuctionDTO> => {
   return auction
 }
 
+const publish = async (auctionId: string): Promise<AuctionDTO> => {
+  const status = await AuctionStatusRepository.getStatusByDescription(AuctionStatus.PUBLISHED)
+
+  const result = await prisma.auction.update({
+    where: {
+      id: auctionId,
+    },
+    data: {
+      statusId: status.id,
+      releaseDate: new Date(),
+    },
+    include: {
+      status: true,
+    },
+  })
+
+  return result
+}
+
 export const AuctionRepository = {
-  create,
-  findAuctionById,
   cancelAuction,
+  create,
   edit,
+  findAuctionById,
+  publish,
 }
