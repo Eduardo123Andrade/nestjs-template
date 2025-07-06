@@ -2,6 +2,8 @@ import { AuctionDTO, CreateAuctionDTO, UpdateAuctionDTO } from '@/interfaces'
 import prisma from '@/lib/prisma'
 import { AuctionStatus } from '@/utils'
 import { AuctionStatusRepository } from './auction-status.repository'
+import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
+import { NotFoundException } from '@/exceptions'
 
 const create = async (createData: CreateAuctionDTO, userId: string): Promise<AuctionDTO> => {
   const status = await AuctionStatusRepository.getStatusByDescription(AuctionStatus.ACTIVE)
@@ -22,7 +24,7 @@ const create = async (createData: CreateAuctionDTO, userId: string): Promise<Auc
   return auction
 }
 
-const findAuctionById = async (auctionId: string, includeUser = false): Promise<AuctionDTO | null> => {
+const findAuctionById = async (auctionId: string, includeUser = false): Promise<AuctionDTO> => {
   const result = await prisma.auction.findFirst({
     where: {
       id: auctionId,
@@ -32,6 +34,8 @@ const findAuctionById = async (auctionId: string, includeUser = false): Promise<
       user: includeUser,
     },
   })
+
+  if (!result) throw new NotFoundException('Auction not found')
 
   return result
 }
@@ -52,20 +56,27 @@ const cancelAuction = async (auctionId: string): Promise<boolean> => {
 }
 
 const edit = async (data: UpdateAuctionDTO): Promise<AuctionDTO> => {
-  const auction = await prisma.auction.update({
-    where: {
-      id: data.auctionId,
-    },
-    data: {
-      title: data.title,
-      description: data.description,
-    },
-    include: {
-      status: true,
-    },
-  })
+  try {
+    const auction = await prisma.auction.update({
+      where: {
+        id: data.auctionId,
+      },
+      data: {
+        title: data.title,
+        description: data.description,
+      },
+      include: {
+        status: true,
+      },
+    })
 
-  return auction
+    return auction
+  } catch (error) {
+    if (error instanceof PrismaClientKnownRequestError) {
+      if (error.code === 'P2025') throw new NotFoundException('Auction not found')
+    }
+    throw new Error(error)
+  }
 }
 
 const publish = async (auctionId: string): Promise<AuctionDTO> => {
