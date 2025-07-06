@@ -1,7 +1,16 @@
 import { NotFoundException, UnauthorizedException } from '@/exceptions'
-import { AuctionDTO, CreateAuctionDTO } from '@/interfaces'
+import { AuctionDTO, CreateAuctionDTO, UpdateAuctionDTO } from '@/interfaces'
 import { AuctionRepository } from '@/repository'
 import { AuctionStatus } from '@/utils'
+
+interface IDs {
+  auctionId: string
+  userId: string
+}
+interface Messages {
+  statusMessage: string
+  wrongUserMessage: string
+}
 
 const create = async (createData: CreateAuctionDTO, userId: string): Promise<AuctionDTO> => {
   const result = await AuctionRepository.create(createData, userId)
@@ -15,6 +24,17 @@ const findById = async (auctionId: string, includeUser = false) => {
   if (!result) throw new NotFoundException('Auction not found')
 
   return result
+}
+
+const getAuctionOrThrowException = async ({ auctionId, userId }: IDs, { wrongUserMessage, statusMessage }: Messages) => {
+  const auction = await findById(auctionId, true)
+  validateStatusToEdit(auction, statusMessage)
+
+  const belongToCurrentUser = auction.user?.id === userId
+
+  if (!belongToCurrentUser) throw new UnauthorizedException(wrongUserMessage)
+
+  return auction
 }
 
 const validateStatusToEdit = (auction: AuctionDTO, message = 'Invalid status to edit') => {
@@ -37,8 +57,26 @@ const cancelAuction = async (auctionId: string, userId: string) => {
   return result
 }
 
+const edit = async (data: UpdateAuctionDTO, userId: string) => {
+  await getAuctionOrThrowException(
+    {
+      auctionId: data.auctionId,
+      userId: userId,
+    },
+    {
+      statusMessage: "Auction can't be edited, cause the status is different to 'ACTIVE'",
+      wrongUserMessage: 'User not allowed to edit this auction',
+    },
+  )
+
+  const result = await AuctionRepository.edit(data)
+
+  return result
+}
+
 export const AuctionService = {
   create,
+  edit,
   findById,
   cancelAuction,
 }

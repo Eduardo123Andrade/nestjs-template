@@ -1,4 +1,4 @@
-import { AuctionDTO, CreateAuctionDTO } from '@/interfaces'
+import { AuctionDTO, CreateAuctionDTO, UpdateAuctionDTO } from '@/interfaces'
 import prisma from '@/lib/prisma'
 import { AuctionStatus } from '@/utils'
 import { AuctionStatusRepository } from './auction-status.repository'
@@ -51,8 +51,26 @@ const cancelAuction = async (auctionId: string): Promise<boolean> => {
   return !!result
 }
 
+const edit = async (data: UpdateAuctionDTO): Promise<AuctionDTO> => {
+  const auction = await prisma.auction.update({
+    where: {
+      id: data.auctionId,
+    },
+    data: {
+      title: data.title,
+      description: data.description,
+    },
+    include: {
+      status: true,
+    },
+  })
+
+  return auction
+}
+
 export const AuctionRepository = {
   create,
   findAuctionById,
   cancelAuction,
+  edit,
 }

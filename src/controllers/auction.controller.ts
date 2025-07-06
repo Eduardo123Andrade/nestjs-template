@@ -1,7 +1,7 @@
 import { AuctionDTO } from '@/interfaces'
 import { AuctionService } from '@/services'
 import { HttpStatusCode } from '@/utils'
-import { validateCancelAuctionSchemaBody, validateCreateAuctionSchemaBody } from '@/validations'
+import { validateCancelAuctionSchemaBody, validateCreateAuctionSchemaBody, validateEditAuctionSchemaBody } from '@/validations'
 import { AuctionView } from '@/view'
 import { FastifyReply, FastifyRequest } from 'fastify'
 
@@ -29,7 +29,21 @@ const cancel = async (request: FastifyRequest, reply: FastifyReply) => {
   })
 }
 
+const edit = async (request: FastifyRequest, reply: FastifyReply) => {
+  const data = validateEditAuctionSchemaBody(request.body)
+  const { sub: userId } = request.user
+  const result = await AuctionService.edit(data, userId)
+
+  const cleanData = AuctionView.createAuctionView(result)
+
+  return reply.status(HttpStatusCode.OK).send({
+    message: 'Auction updated successfully',
+    data: cleanData,
+  })
+}
+
 export const AuctionController = {
   create,
   cancel,
+  edit,
 }

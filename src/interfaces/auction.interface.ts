@@ -18,6 +18,10 @@ export interface AuctionDTO {
 
 export interface CreateAuctionDTO extends Pick<AuctionDTO, 'title' | 'description'> {}
 
+export interface UpdateAuctionDTO extends Pick<AuctionDTO, 'title' | 'description'> {
+  auctionId: string
+}
+
 export interface AuctionResponse extends Pick<AuctionDTO, 'id' | 'title' | 'description' | 'releaseDate' | 'finishDate'> {
   status: AuctionStatus
 }
