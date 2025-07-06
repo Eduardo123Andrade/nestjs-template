@@ -1,14 +1,15 @@
-import { PrismaClient } from '@prisma/client';
-import { UserStatus } from '../src/utils/constants/status/user-status';
+import { PrismaClient } from '@prisma/client'
+import { UserStatus } from '../src/utils/constants/status/user-status'
+import { auctionStatusSeed } from './seeds'
 
-const prisma = new PrismaClient();
+const prisma = new PrismaClient()
 
 async function main() {
-  console.log('Seeding user_status table...');
+  console.log('Seeding user_status table...')
 
   // Create user statuses based on constants
-  const userStatuses = Object.values(UserStatus);
-  
+  const userStatuses = Object.values(UserStatus)
+
   for (const status of userStatuses) {
     await prisma.userStatus.upsert({
       where: { description: status },
@@ -16,17 +17,20 @@ async function main() {
       create: {
         description: status,
       },
-    });
+    })
   }
+  console.log('Seeding auction_status table...')
 
-  console.log('Seeding completed successfully!');
+  await auctionStatusSeed(prisma)
+
+  console.log('Seeding completed successfully!')
 }
 
 main()
   .catch((e) => {
-    console.error('Error during seeding:', e);
-    process.exit(1);
+    console.error('Error during seeding:', e)
+    process.exit(1)
   })
   .finally(async () => {
-    await prisma.$disconnect();
-  });
+    await prisma.$disconnect()
+  })
