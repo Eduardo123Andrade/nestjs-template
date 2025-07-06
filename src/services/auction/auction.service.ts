@@ -17,8 +17,9 @@ const findById = async (auctionId: string, includeUser = false) => {
   return result
 }
 
-const validateStatusToEdit = async (auction: AuctionDTO, message = 'Invalid status to edit') => {
+const validateStatusToEdit = (auction: AuctionDTO, message = 'Invalid status to edit') => {
   const canEdit = auction.status.description === AuctionStatus.ACTIVE
+
   if (!canEdit) throw new UnauthorizedException(message)
 
   return canEdit
