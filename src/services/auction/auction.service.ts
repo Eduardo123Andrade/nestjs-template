@@ -1,7 +1,7 @@
-import { NotFoundException, UnauthorizedException } from '@/exceptions'
+import { BadRequestException, NotFoundException, UnauthorizedException } from '@/exceptions'
 import { AuctionDTO, CreateAuctionDTO, UpdateAuctionDTO } from '@/interfaces'
 import { AuctionRepository } from '@/repository'
-import { AuctionStatus } from '@/utils'
+import { AuctionStatus, isDateOlderThanToday } from '@/utils'
 
 interface IDs {
   auctionId: string
@@ -13,6 +13,10 @@ interface Messages {
 }
 
 const create = async (createData: CreateAuctionDTO, userId: string): Promise<AuctionDTO> => {
+  if (!isDateOlderThanToday(createData.releaseDate)) throw new BadRequestException('Data de lançamento não deve ser menor que o dia de hoje')
+
+  if (!isDateOlderThanToday(createData.finishDate)) throw new BadRequestException('Data de encerramento não deve ser menor que o dia de hoje')
+
   const result = await AuctionRepository.create(createData, userId)
 
   return result

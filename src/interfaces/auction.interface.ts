@@ -10,13 +10,13 @@ export interface AuctionDTO {
   description: string
   status: AuctionStatusDTO
   user?: _UserDto
-  releaseDate?: Date | null
-  finishDate?: Date | null
+  releaseDate: Date
+  finishDate: Date
   createdAt: Date
   updatedAt: Date
 }
 
-export interface CreateAuctionDTO extends Pick<AuctionDTO, 'title' | 'description'> {}
+export interface CreateAuctionDTO extends Pick<AuctionDTO, 'title' | 'description' | 'releaseDate' | 'finishDate'> {}
 
 export interface UpdateAuctionDTO extends Pick<AuctionDTO, 'title' | 'description'> {
   auctionId: string
