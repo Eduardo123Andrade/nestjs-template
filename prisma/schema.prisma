@@ -26,6 +26,7 @@ model User {
   status          UserStatus        @relation(fields: [statusId], references: [id])
   ActiveUserToken ActiveUserToken[]
   SessionToken    SessionToken[]
+  Auction         Auction[]
 
   @@map("users")
 }
@@ -63,4 +64,31 @@ model SessionToken {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("session_token")
+}
+
+model Auction {
+  id          String   @id @default(uuid())
+  title       String   @db.VarChar(100)
+  description String   @db.VarChar(5000)
+  releaseDate DateTime @map("release_date")
+  statusId    String   @map("status_id")
+  userId      String   @map("user_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at")
+
+  status AuctionStatus @relation(fields: [statusId], references: [id])
+  user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("auctions")
+}
+
+model AuctionStatus {
+  id          String   @id @default(uuid())
+  description String   @unique
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  Auction Auction[]
+
+  @@map("auction_status")
 }
