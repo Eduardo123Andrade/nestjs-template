@@ -67,14 +67,15 @@ model SessionToken {
 }
 
 model Auction {
-  id          String   @id @default(uuid())
-  title       String   @db.VarChar(100)
-  description String   @db.VarChar(5000)
-  releaseDate DateTime @map("release_date")
-  statusId    String   @map("status_id")
-  userId      String   @map("user_id")
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at")
+  id          String    @id @default(uuid())
+  title       String    @db.VarChar(100)
+  description String    @db.VarChar(5000)
+  releaseDate DateTime? @map("release_date")
+  finishDate  DateTime? @map("finish_date")
+  statusId    String    @map("status_id")
+  userId      String    @map("user_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at")
 
   status AuctionStatus @relation(fields: [statusId], references: [id])
   user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
