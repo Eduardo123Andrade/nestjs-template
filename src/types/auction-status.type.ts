@@ -1,1 +1,1 @@
-export type AuctionStatus = 'ACTIVE' | 'INACTIVE' | 'PUBLISHED' | 'CANCELLED'
+export type AuctionStatus = 'ACTIVE' | 'INACTIVE' | 'PUBLISHED' | 'CANCELLED' | 'CREATED'

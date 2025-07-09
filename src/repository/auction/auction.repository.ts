@@ -6,7 +6,7 @@ import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 import { NotFoundException } from '@/exceptions'
 
 const create = async (createData: CreateAuctionDTO, userId: string): Promise<AuctionDTO> => {
-  const status = await AuctionStatusRepository.getStatusByDescription(AuctionStatus.ACTIVE)
+  const status = await AuctionStatusRepository.getStatusByDescription(AuctionStatus.CREATED)
 
   const auctionDataToSave = {
     ...createData,

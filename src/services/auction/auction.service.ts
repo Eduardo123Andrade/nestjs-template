@@ -43,7 +43,7 @@ const getAuctionOrThrowException = async ({ auctionId, userId }: IDs, { wrongUse
 }
 
 const validateStatusToEdit = (auction: AuctionDTO, message = 'Invalid status to edit') => {
-  const canEdit = auction.status.description === AuctionStatus.ACTIVE
+  const canEdit = auction.status.description === AuctionStatus.CREATED
 
   if (!canEdit) throw new UnauthorizedException(message)
 
@@ -54,7 +54,7 @@ const cancelAuction = async (auctionId: string, userId: string) => {
   await getAuctionOrThrowException(
     { auctionId, userId },
     {
-      statusMessage: "Auction can't be canceled, cause the status is different to 'ACTIVE'",
+      statusMessage: "Auction can't be canceled, cause the status is different to 'CREATED'",
       wrongUserMessage: 'User not allowed to cancel this auction',
     },
   )
@@ -70,7 +70,7 @@ const edit = async (data: UpdateAuctionDTO, userId: string) => {
       userId: userId,
     },
     {
-      statusMessage: "Auction can't be edited, cause the status is different to 'ACTIVE'",
+      statusMessage: "Auction can't be edited, cause the status is different to 'CREATED'",
       wrongUserMessage: 'User not allowed to edit this auction',
     },
   )
@@ -84,7 +84,7 @@ const publish = async (auctionId: string, userId: string): Promise<AuctionDTO> =
   await getAuctionOrThrowException(
     { auctionId, userId },
     {
-      statusMessage: "Auction can't be published, cause the status is different to 'ACTIVE'",
+      statusMessage: "Auction can't be published, cause the status is different to 'CREATED'",
       wrongUserMessage: 'User not allowed to edit this auction',
     },
   )
