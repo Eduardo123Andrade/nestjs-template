@@ -1,6 +1,6 @@
 import { PrismaClient } from '@prisma/client'
 import { UserStatus } from '../src/utils/constants/status/user-status'
-import { auctionStatusSeed } from './seeds'
+import { auctionStatusSeed, categorySeed, subcategorySeed } from './seeds'
 
 const prisma = new PrismaClient()
 
@@ -20,8 +20,13 @@ async function main() {
     })
   }
   console.log('Seeding auction_status table...')
-
   await auctionStatusSeed(prisma)
+
+  console.log('Seeding category table...')
+  await categorySeed(prisma)
+
+  console.log('Seeding subcategory table...')
+  await subcategorySeed(prisma)
 
   console.log('Seeding completed successfully!')
 }
