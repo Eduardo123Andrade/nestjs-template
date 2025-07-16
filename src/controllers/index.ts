@@ -1,4 +1,5 @@
 export * from './health-check.controller'
 export * from './users.controller'
-export { AuthController } from './auth.controller'
 export { AuctionController } from './auction.controller'
+export { AuthController } from './auth.controller'
+export { CategoryController } from './category.controller'
