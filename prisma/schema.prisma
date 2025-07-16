@@ -79,7 +79,7 @@ model Auction {
 
   status AuctionStatus @relation(fields: [statusId], references: [id])
   user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  Item Item[]
+  Item   Item[]
 
   @@map("auctions")
 }
@@ -96,65 +96,66 @@ model AuctionStatus {
 }
 
 model Item {
-  id              String      @id @default(uuid())
-  auctionId       String      @map("auction_id")
-  categoryId      String      @map("category_id")
-  subcategoryId   String      @map("subcategory_id")
+  id            String @id @default(uuid())
+  auctionId     String @map("auction_id")
+  categoryId    String @map("category_id")
+  subcategoryId String @map("subcategory_id")
 
-  name            String      @map("name") @db.VarChar(100)
-  description     String      @map("description") @db.VarChar(5000)
-  initialValue    Decimal     @map("initial_value")
-  position        Int         @map("position")
-  isActive        Boolean     @map("is_active") @default(true)
-  createdAt       DateTime    @default(now()) @map("created_at")
-  updatedAt       DateTime    @updatedAt @map("updated_at")
+  name         String   @map("name") @db.VarChar(100)
+  description  String   @map("description") @db.VarChar(5000)
+  initialValue Int      @map("initial_value")
+  position     Int      @map("position")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
 
-  Image           Image[]
-  Category        Category    @relation(fields: [categoryId], references: [id])
-  Subcategory     Subcategory @relation(fields: [subcategoryId], references: [id])
-  Auction         Auction     @relation(fields: [auctionId], references: [id])
+  Image       Image[]
+  Category    Category    @relation(fields: [categoryId], references: [id])
+  Subcategory Subcategory @relation(fields: [subcategoryId], references: [id])
+  Auction     Auction     @relation(fields: [auctionId], references: [id])
+
   @@map("item")
 }
 
 model Category {
-  id              String      @id @default(uuid())
+  id String @id @default(uuid())
 
-  isActive        Boolean     @map("is_active") @default(true)
-  category        String      @db.VarChar(100) @unique
-  createdAt       DateTime    @default(now()) @map("created_at")
-  updatedAt       DateTime    @updatedAt @map("updated_at")
+  isActive  Boolean  @default(true) @map("is_active")
+  category  String   @unique @db.VarChar(100)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
-  Item            Item[]
-  Subcategory     Subcategory[]
+  Item        Item[]
+  Subcategory Subcategory[]
 
   @@map("category")
 }
 
 model Subcategory {
-  id              String      @id @default(uuid())
-  categoryId      String      @map("category_id")
+  id         String @id @default(uuid())
+  categoryId String @map("category_id")
 
-  isActive        Boolean     @map("is_active") @default(true)
-  subcategory     String      @db.VarChar(100) @unique
-  createdAt       DateTime    @default(now()) @map("created_at")
-  updatedAt       DateTime    @updatedAt @map("updated_at")
+  isActive    Boolean  @default(true) @map("is_active")
+  subcategory String   @unique @db.VarChar(100)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
 
-  Item            Item[]
+  Item Item[]
 
-  Category        Category    @relation(fields: [categoryId], references: [id])
+  Category Category @relation(fields: [categoryId], references: [id])
 
   @@map("subcategory")
 }
 
 model Image {
-  id          String   @id @default(uuid())
-  itemId      String   @map("item_id")
+  id     String @id @default(uuid())
+  itemId String @map("item_id")
 
-  url         String   @map("url")
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
+  url       String   @map("url")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
-  Item        Item     @relation(fields: [itemId], references: [id])
+  Item Item @relation(fields: [itemId], references: [id])
 
   @@map("image")
 }
