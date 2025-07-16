@@ -21,7 +21,12 @@ const create = async (createData: CreateAuctionDTO, userId: string): Promise<Auc
     },
   })
 
-  return auction
+  const _result: AuctionDTO = {
+    ...auction,
+    Item: [],
+  }
+
+  return _result
 }
 
 const findAuctionById = async (auctionId: string, includeUser = false): Promise<AuctionDTO> => {
@@ -37,7 +42,12 @@ const findAuctionById = async (auctionId: string, includeUser = false): Promise<
 
   if (!result) throw new NotFoundException('Auction not found')
 
-  return result
+  const _result: AuctionDTO = {
+    ...result,
+    Item: [],
+  }
+
+  return _result
 }
 
 const cancelAuction = async (auctionId: string): Promise<boolean> => {
@@ -70,7 +80,12 @@ const edit = async (data: UpdateAuctionDTO): Promise<AuctionDTO> => {
       },
     })
 
-    return auction
+    const _result: AuctionDTO = {
+      ...auction,
+      Item: [],
+    }
+
+    return _result
   } catch (error) {
     if (error instanceof PrismaClientKnownRequestError) {
       if (error.code === 'P2025') throw new NotFoundException('Auction not found')
@@ -95,7 +110,12 @@ const publish = async (auctionId: string): Promise<AuctionDTO> => {
     },
   })
 
-  return result
+  const _result: AuctionDTO = {
+    ...result,
+    Item: [],
+  }
+
+  return _result
 }
 
 const findAuctionByUserId = async (userId: string): Promise<AuctionDTO[]> => {
@@ -105,6 +125,7 @@ const findAuctionByUserId = async (userId: string): Promise<AuctionDTO[]> => {
     },
     include: {
       status: true,
+      Item: true,
     },
   })
 
