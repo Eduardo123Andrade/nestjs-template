@@ -19,6 +19,7 @@ const verifyUserToken = async (request: FastifyRequest, done: HookHandlerDoneFun
   const userId = payload.userId || null
 
   await AuthService.validateToken(jwtToken, userId)
+
   done()
 }
 
