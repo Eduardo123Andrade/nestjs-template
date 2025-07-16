@@ -8,6 +8,7 @@ export const createAuctionView = (auction: AuctionDTO) => {
     description: auction.description,
     status: auction.status.description as AuctionStatus,
     releaseDate: auction.releaseDate,
+    finishDate: auction.finishDate,
   }
 
   return cleanAuction
