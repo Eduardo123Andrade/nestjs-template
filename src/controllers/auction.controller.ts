@@ -53,9 +53,23 @@ const publish = async (request: FastifyRequest, reply: FastifyReply) => {
   })
 }
 
+const findAuctionByUserId = async (request: FastifyRequest, reply: FastifyReply) => {
+  const { sub: userId } = request.user
+
+  const result = await AuctionService.findAuctionByUserId(userId)
+
+  const cleanData = AuctionView.findAuctionByUserIdView(result)
+
+  return reply.status(HttpStatusCode.OK).send({
+    message: 'Auctions found',
+    data: cleanData,
+  })
+}
+
 export const AuctionController = {
   create,
   cancel,
   edit,
   publish,
+  findAuctionByUserId,
 }

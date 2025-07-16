@@ -1,7 +1,7 @@
 import { AuctionDTO, AuctionResponse } from '@/interfaces'
 import { AuctionStatus } from '@/types'
 
-export const createAuctionView = (auction: AuctionDTO) => {
+const createAuctionView = (auction: AuctionDTO) => {
   const cleanAuction: AuctionResponse = {
     id: auction.id,
     title: auction.title,
@@ -14,6 +14,13 @@ export const createAuctionView = (auction: AuctionDTO) => {
   return cleanAuction
 }
 
+const findAuctionByUserIdView = (auctions: AuctionDTO[]) => {
+  const cleanAuctions = auctions.map(createAuctionView)
+
+  return cleanAuctions
+}
+
 export const AuctionView = {
   createAuctionView,
+  findAuctionByUserIdView,
 }

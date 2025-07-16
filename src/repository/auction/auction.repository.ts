@@ -98,10 +98,24 @@ const publish = async (auctionId: string): Promise<AuctionDTO> => {
   return result
 }
 
+const findAuctionByUserId = async (userId: string): Promise<AuctionDTO[]> => {
+  const result = await prisma.auction.findMany({
+    where: {
+      userId,
+    },
+    include: {
+      status: true,
+    },
+  })
+
+  return result
+}
+
 export const AuctionRepository = {
   cancelAuction,
   create,
   edit,
   findAuctionById,
   publish,
+  findAuctionByUserId,
 }

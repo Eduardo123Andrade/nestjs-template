@@ -95,10 +95,17 @@ const publish = async (auctionId: string, userId: string): Promise<AuctionDTO> =
   return result
 }
 
+const findAuctionByUserId = async (userId: string) => {
+  const result = await AuctionRepository.findAuctionByUserId(userId)
+
+  return result
+}
+
 export const AuctionService = {
   create,
   edit,
   findById,
   cancelAuction,
   publish,
+  findAuctionByUserId,
 }
