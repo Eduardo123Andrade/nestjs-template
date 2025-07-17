@@ -1,6 +1,6 @@
 import { FastifyInstance } from 'fastify'
-import { healthCheckRouter } from './health-check.router'
-import { usersRouter } from './users.router'
+import { healthCheckRouter } from './health-check.route'
+import { usersRouter } from './users.route'
 import { authRouter } from './auth.route'
 import { auctionRoute } from './auction.route'
 import { categoryRouter } from './category.route'

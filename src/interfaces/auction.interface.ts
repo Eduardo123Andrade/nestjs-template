@@ -10,7 +10,7 @@ export interface AuctionDTO extends BaseEntity {
   title: string
   description: string
   status: AuctionStatusDTO
-  Item: AuctionItemDTO[]
+  items: AuctionItemDTO[]
   user?: _UserDto
   releaseDate: Date
   finishDate: Date

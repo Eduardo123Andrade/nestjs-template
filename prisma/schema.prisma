@@ -79,7 +79,7 @@ model Auction {
 
   status AuctionStatus @relation(fields: [statusId], references: [id])
   user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  Item   Item[]
+  items Item[]
 
   @@map("auctions")
 }
@@ -109,11 +109,10 @@ model Item {
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
 
-  Image       Image[]
-  Category    Category    @relation(fields: [categoryId], references: [id])
-  Subcategory Subcategory @relation(fields: [subcategoryId], references: [id])
-  Auction     Auction     @relation(fields: [auctionId], references: [id])
-
+  images          Image[]
+  category        Category    @relation(fields: [categoryId], references: [id])
+  subcategory     Subcategory @relation(fields: [subcategoryId], references: [id])
+  auction         Auction     @relation(fields: [auctionId], references: [id])
   @@map("item")
 }
 
@@ -125,8 +124,8 @@ model Category {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  Item        Item[]
-  Subcategory Subcategory[]
+  items           Item[]
+  subcategories   Subcategory[]
 
   @@map("category")
 }
@@ -140,9 +139,9 @@ model Subcategory {
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
 
-  Item Item[]
+  items           Item[]
 
-  Category Category @relation(fields: [categoryId], references: [id])
+  category        Category    @relation(fields: [categoryId], references: [id])
 
   @@map("subcategory")
 }
@@ -155,7 +154,7 @@ model Image {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  Item Item @relation(fields: [itemId], references: [id])
+  item        Item     @relation(fields: [itemId], references: [id])
 
   @@map("image")
 }
