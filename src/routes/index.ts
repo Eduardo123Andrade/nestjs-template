@@ -1,14 +1,16 @@
 import { FastifyInstance } from 'fastify'
-import { healthCheckRouter } from './health-check.route'
-import { usersRouter } from './users.route'
-import { authRouter } from './auth.route'
 import { auctionRoute } from './auction.route'
+import { authRouter } from './auth.route'
 import { categoryRouter } from './category.route'
+import { healthCheckRouter } from './health-check.route'
+import { subcategoryRouter } from './subcategory.route'
+import { usersRouter } from './users.route'
 
 export const registerRouter = async (app: FastifyInstance) => {
   app.register(healthCheckRouter)
-  app.register(usersRouter)
-  app.register(authRouter)
-  app.register(auctionRoute)
-  app.register(categoryRouter)
+  app.register(usersRouter, { prefix: '/users' })
+  app.register(authRouter, { prefix: '/auth' })
+  app.register(auctionRoute, { prefix: '/auction' })
+  app.register(categoryRouter, { prefix: '/category' })
+  app.register(subcategoryRouter, { prefix: '/subcategory' })
 }

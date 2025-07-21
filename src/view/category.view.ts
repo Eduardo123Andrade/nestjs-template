@@ -5,7 +5,7 @@ export const categoriesView = (categories: CategoryDTO[]): CategoryResponse[] =>
     return {
       id: category.id,
       category: category.category,
-      subcategories: category.Subcategory.map((subcategory) => {
+      subcategories: category.subcategories.map((subcategory) => {
         return {
           id: subcategory.id,
           categoryId: subcategory.categoryId,

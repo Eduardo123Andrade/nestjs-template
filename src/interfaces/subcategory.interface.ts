@@ -1,9 +1,9 @@
 import { BaseEntity } from './base-entity.interface'
 
-export interface SubCategoryDTO extends BaseEntity {
+export interface SubcategoryDTO extends BaseEntity {
   categoryId: string
   isActive: boolean
   subcategory: string
 }
 
-export interface SubCategoryResponse extends Omit<SubCategoryDTO, 'isActive' | 'createdAt' | 'updatedAt'> {}
+export interface SubcategoryResponse extends Omit<SubcategoryDTO, 'isActive' | 'createdAt' | 'updatedAt'> {}

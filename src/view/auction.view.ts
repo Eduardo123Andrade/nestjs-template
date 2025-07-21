@@ -19,7 +19,7 @@ const createAuctionView = (auction: AuctionDTO) => {
     status: auction.status.description as AuctionStatus,
     releaseDate: auction.releaseDate,
     finishDate: auction.finishDate,
-    items: cleanItems(auction.Item),
+    items: cleanItems(auction.items),
   }
 
   return cleanAuction

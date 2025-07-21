@@ -23,7 +23,7 @@ const create = async (createData: CreateAuctionDTO, userId: string): Promise<Auc
 
   const _result: AuctionDTO = {
     ...auction,
-    Item: [],
+    items: [],
   }
 
   return _result
@@ -44,7 +44,7 @@ const findAuctionById = async (auctionId: string, includeUser = false): Promise<
 
   const _result: AuctionDTO = {
     ...result,
-    Item: [],
+    items: [],
   }
 
   return _result
@@ -82,7 +82,7 @@ const edit = async (data: UpdateAuctionDTO): Promise<AuctionDTO> => {
 
     const _result: AuctionDTO = {
       ...auction,
-      Item: [],
+      items: [],
     }
 
     return _result
@@ -112,7 +112,7 @@ const publish = async (auctionId: string): Promise<AuctionDTO> => {
 
   const _result: AuctionDTO = {
     ...result,
-    Item: [],
+    items: [],
   }
 
   return _result
@@ -125,7 +125,7 @@ const findAuctionByUserId = async (userId: string): Promise<AuctionDTO[]> => {
     },
     include: {
       status: true,
-      Item: true,
+      items: true,
     },
   })
 

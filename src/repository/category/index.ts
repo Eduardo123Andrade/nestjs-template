@@ -1,1 +1,1 @@
-export { CategoryRepository } from './category.repositoty'
+export { CategoryRepository } from './category.repository'
