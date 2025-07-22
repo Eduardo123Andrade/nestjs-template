@@ -7,9 +7,23 @@ import { NotFoundException } from '@/exceptions'
 
 const create = async (createData: CreateAuctionDTO, userId: string): Promise<AuctionDTO> => {
   const status = await AuctionStatusRepository.getStatusByDescription(AuctionStatus.CREATED)
-
   const auctionDataToSave = {
     ...createData,
+    items: {
+      create: createData.items.map((item) => ({
+        categoryId: item.categoryId,
+        subcategoryId: item.subcategoryId,
+        name: item.name,
+        description: item.description,
+        initialValue: item.initialValue,
+        position: item.position,
+        images: {
+          create: item.images.map(image => ({
+            url: image.url,
+          })),
+        }
+      }))
+    },
     statusId: status.id,
     userId,
   }
@@ -18,12 +32,16 @@ const create = async (createData: CreateAuctionDTO, userId: string): Promise<Auc
     data: auctionDataToSave,
     include: {
       status: true,
+      items: {
+        include: {
+          images: true
+        }
+      }
     },
   })
 
   const _result: AuctionDTO = {
-    ...auction,
-    items: [],
+    ...auction
   }
 
   return _result
@@ -36,6 +54,11 @@ const findAuctionById = async (auctionId: string, includeUser = false): Promise<
     },
     include: {
       status: true,
+      items: {
+        include: {
+          images: true,
+        },
+      },
       user: includeUser,
     },
   })
@@ -44,7 +67,7 @@ const findAuctionById = async (auctionId: string, includeUser = false): Promise<
 
   const _result: AuctionDTO = {
     ...result,
-    items: [],
+
   }
 
   return _result
@@ -77,12 +100,16 @@ const edit = async (data: UpdateAuctionDTO): Promise<AuctionDTO> => {
       },
       include: {
         status: true,
+        items: {
+          include: {
+            images: true
+          }
+        }
       },
     })
 
     const _result: AuctionDTO = {
       ...auction,
-      items: [],
     }
 
     return _result
@@ -107,12 +134,16 @@ const publish = async (auctionId: string): Promise<AuctionDTO> => {
     },
     include: {
       status: true,
+      items: {
+        include: {
+          images: true
+        }
+      }
     },
   })
 
   const _result: AuctionDTO = {
     ...result,
-    items: [],
   }
 
   return _result
@@ -125,7 +156,11 @@ const findAuctionByUserId = async (userId: string): Promise<AuctionDTO[]> => {
     },
     include: {
       status: true,
-      items: true,
+      items: {
+        include: {
+          images: true
+        }
+      },
     },
   })
 

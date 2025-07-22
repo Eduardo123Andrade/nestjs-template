@@ -16,7 +16,7 @@ export interface AuctionDTO extends BaseEntity {
   finishDate: Date
 }
 
-export interface CreateAuctionDTO extends Pick<AuctionDTO, 'title' | 'description' | 'releaseDate' | 'finishDate'> {}
+export interface CreateAuctionDTO extends Pick<AuctionDTO, 'title' | 'description' | 'releaseDate' | 'finishDate' | 'items'> {}
 
 export interface UpdateAuctionDTO extends Pick<AuctionDTO, 'title' | 'description'> {
   auctionId: string
