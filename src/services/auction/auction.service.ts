@@ -43,7 +43,7 @@ const getAuctionOrThrowException = async ({ auctionId, userId }: IDs, { wrongUse
 }
 
 const validateStatusToEdit = (auction: AuctionDTO, message = 'Invalid status to edit') => {
-  const canEdit = auction.status.description === AuctionStatus.CREATED
+  const canEdit = auction.status?.description === AuctionStatus.CREATED
 
   if (!canEdit) throw new UnauthorizedException(message)
 
