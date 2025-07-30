@@ -1,5 +1,5 @@
 export * from './token.view'
 export * from './user.view'
-export { AuctionView } from './auction.view'
+export { AuctionView } from './auction'
 export { CategoryView } from './category.view'
 export { SubcategoryView } from './subcategory.view'

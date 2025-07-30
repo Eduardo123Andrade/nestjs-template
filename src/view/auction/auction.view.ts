@@ -1,14 +1,9 @@
 import { AuctionDTO, AuctionItemDTO, AuctionItemResponse, AuctionResponse } from '@/interfaces'
 import { AuctionStatus } from '@/types'
+import { AuctionItemView } from './auction-item.view'
 
-const cleanItems = (items: AuctionItemDTO[]): AuctionItemResponse[] => {
-  return items.map((item) => ({
-    id: item.id,
-    name: item.name,
-    description: item.description,
-    initialValue: item.initialValue,
-    position: item.position,
-  }))
+const cleanItems = (items: AuctionItemDTO[], auctionId: string): AuctionItemResponse[] => {
+  return items.map((item) => AuctionItemView.addAuctionItem(item, auctionId))
 }
 
 const createAuctionView = (auction: AuctionDTO) => {
@@ -19,7 +14,7 @@ const createAuctionView = (auction: AuctionDTO) => {
     status: auction.status.description as AuctionStatus,
     releaseDate: auction.releaseDate,
     finishDate: auction.finishDate,
-    items: cleanItems(auction.items),
+    items: cleanItems(auction.items, auction.id),
   }
 
   return cleanAuction
