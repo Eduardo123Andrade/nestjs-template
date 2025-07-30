@@ -9,7 +9,7 @@ interface _UserDto extends Omit<UserDto, 'status'> {}
 export interface AuctionDTO extends BaseEntity {
   title: string
   description: string
-  status?: AuctionStatusDTO
+  status: AuctionStatusDTO
   items: AuctionItemDTO[]
   user?: _UserDto
   releaseDate: Date
