@@ -1,8 +1,9 @@
 import { AuctionDTO } from '@/interfaces'
-import { AuctionService } from '@/services'
+import { AuctionItemService, AuctionService } from '@/services'
 import { HttpStatusCode } from '@/utils'
-import { validateChanceAuctionStatusSchemaBody, validateCreateAuctionSchemaBody, validateEditAuctionSchemaBody } from '@/validations'
+import { validateAddAuctionItemSchemaBody, validateChanceAuctionStatusSchemaBody, validateCreateAuctionSchemaBody, validateEditAuctionSchemaBody } from '@/validations'
 import { AuctionView } from '@/view'
+import { AuctionItemView } from '@/view/auction'
 import { FastifyReply, FastifyRequest } from 'fastify'
 
 const create = async (request: FastifyRequest, reply: FastifyReply): Promise<AuctionDTO> => {
@@ -66,10 +67,27 @@ const findAuctionByUserId = async (request: FastifyRequest, reply: FastifyReply)
   })
 }
 
+const addAuctionItem = async (request: FastifyRequest, reply: FastifyReply) => {
+  const data = validateAddAuctionItemSchemaBody(request.body)
+
+  const user = request.user
+  user.sub
+
+  const result = await AuctionItemService.create(data, user.sub)
+
+  const cleanData = AuctionItemView.addAuctionItem(result, data.auctionId)
+
+  return reply.status(HttpStatusCode.CREATED).send({
+    message: 'Auction item added',
+    result: cleanData,
+  })
+}
+
 export const AuctionController = {
   create,
   cancel,
   edit,
   publish,
   findAuctionByUserId,
+  addAuctionItem,
 }
