@@ -9,21 +9,6 @@ const create = async (createData: CreateAuctionDTO, userId: string): Promise<Auc
   const status = await AuctionStatusRepository.getStatusByDescription(AuctionStatus.CREATED)
   const auctionDataToSave = {
     ...createData,
-    items: {
-      create: createData.items.map((item) => ({
-        categoryId: item.categoryId,
-        subcategoryId: item.subcategoryId,
-        name: item.name,
-        description: item.description,
-        initialValue: item.initialValue,
-        position: item.position,
-        images: {
-          create: item.images.map(image => ({
-            url: image.url,
-          })),
-        }
-      }))
-    },
     statusId: status.id,
     userId,
   }
@@ -32,16 +17,12 @@ const create = async (createData: CreateAuctionDTO, userId: string): Promise<Auc
     data: auctionDataToSave,
     include: {
       status: true,
-      items: {
-        include: {
-          images: true
-        }
-      }
     },
   })
 
   const _result: AuctionDTO = {
-    ...auction
+    ...auction,
+    items: [],
   }
 
   return _result
@@ -56,7 +37,12 @@ const findAuctionById = async (auctionId: string, includeUser = false): Promise<
       status: true,
       items: {
         include: {
-          images: true,
+          category: {
+            include: {
+              subcategories: true,
+            },
+          },
+          subcategory: true,
         },
       },
       user: includeUser,
@@ -67,7 +53,6 @@ const findAuctionById = async (auctionId: string, includeUser = false): Promise<
 
   const _result: AuctionDTO = {
     ...result,
-
   }
 
   return _result
@@ -102,9 +87,14 @@ const edit = async (data: UpdateAuctionDTO): Promise<AuctionDTO> => {
         status: true,
         items: {
           include: {
-            images: true
-          }
-        }
+            category: {
+              include: {
+                subcategories: true,
+              },
+            },
+            subcategory: true,
+          },
+        },
       },
     })
 
@@ -136,9 +126,14 @@ const publish = async (auctionId: string): Promise<AuctionDTO> => {
       status: true,
       items: {
         include: {
-          images: true
-        }
-      }
+          category: {
+            include: {
+              subcategories: true,
+            },
+          },
+          subcategory: true,
+        },
+      },
     },
   })
 
@@ -158,13 +153,52 @@ const findAuctionByUserId = async (userId: string): Promise<AuctionDTO[]> => {
       status: true,
       items: {
         include: {
-          images: true
-        }
+          category: {
+            include: {
+              subcategories: true,
+            },
+          },
+          subcategory: true,
+        },
       },
     },
   })
 
   return result
+}
+
+const getAuctionByItemId = async (itemId: string): Promise<AuctionDTO> => {
+  const result = await prisma.auction.findFirst({
+    where: {
+      items: {
+        some: {
+          id: itemId,
+        },
+      },
+    },
+    include: {
+      status: true,
+      user: true,
+      items: {
+        include: {
+          category: {
+            include: {
+              subcategories: true,
+            },
+          },
+          subcategory: true,
+        },
+      },
+    },
+  })
+
+  if (!result) throw new NotFoundException('Auction not found')
+
+  const _result: AuctionDTO = {
+    ...result,
+  }
+
+  return _result
 }
 
 export const AuctionRepository = {
@@ -174,4 +208,5 @@ export const AuctionRepository = {
   findAuctionById,
   publish,
   findAuctionByUserId,
+  getAuctionByItemId,
 }
