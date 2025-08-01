@@ -9,4 +9,5 @@ export const auctionRoute = async (app: FastifyInstance) => {
   app.get('/user-auctions', AuctionController.findAuctionByUserId)
   app.post('/add-item', AuctionController.addAuctionItem)
   app.patch('/un-active-item', AuctionController.unActiveItem)
+  app.put('/update-auction-item', AuctionController.updateItem)
 }

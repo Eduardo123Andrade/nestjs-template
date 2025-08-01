@@ -15,6 +15,11 @@ export const addAuctionItem = (data: AuctionItemDTO, auctionId: string): Auction
   return result
 }
 
+const updateAuctionItem = (data: AuctionItemDTO, auctionId: string): AuctionItemResponse => {
+  return addAuctionItem(data, auctionId)
+}
+
 export const AuctionItemView = {
   addAuctionItem,
+  updateAuctionItem,
 }

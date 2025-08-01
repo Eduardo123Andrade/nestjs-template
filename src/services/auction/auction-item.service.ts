@@ -1,5 +1,5 @@
-import { NotFoundException, UnauthorizedException } from '@/exceptions'
-import { CreateAuctionItem } from '@/interfaces'
+import { BadRequestException, NotFoundException, UnauthorizedException } from '@/exceptions'
+import { CreateAuctionItem, UpdateAuctionItem } from '@/interfaces'
 import { AuctionItemRepository, AuctionRepository, CategoryRepository } from '@/repository'
 
 const getAuctionAndValidateUser = async (auctionId: string, userId: string) => {
@@ -42,7 +42,22 @@ const unActiveItem = async (itemId: string, auctionId: string, userId: string) =
   return result
 }
 
+const update = async (data: UpdateAuctionItem, userId: string) => {
+  await getAuctionAndValidateUser(data.auctionId, userId)
+
+  const item = await AuctionItemRepository.getItemById(data.id)
+
+  if (!item.isActive) {
+    throw new BadRequestException('This item is inactive')
+  }
+
+  const result = await AuctionItemRepository.update(data)
+
+  return result
+}
+
 export const AuctionItemService = {
   create,
   unActiveItem,
+  update,
 }

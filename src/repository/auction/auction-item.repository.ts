@@ -1,5 +1,5 @@
 import { NotFoundException } from '@/exceptions'
-import { AuctionItemDTO, CreateAuctionItem } from '@/interfaces'
+import { AuctionItemDTO, CreateAuctionItem, UpdateAuctionItem } from '@/interfaces'
 import prisma from '@/lib/prisma'
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 
@@ -79,6 +79,38 @@ const unActive = async (itemId: string) => {
         throw new NotFoundException('Item not found')
       }
     }
+
+    throw new Error(error)
+  }
+}
+
+const update = async (data: UpdateAuctionItem): Promise<AuctionItemDTO> => {
+  try {
+    const { id, auctionId: _auctionId, ...rest } = data
+    const result = await prisma.item.update({
+      where: { id },
+      data: {
+        ...rest,
+        updatedAt: new Date(),
+      },
+      include: {
+        category: {
+          include: {
+            subcategories: true,
+          },
+        },
+        subcategory: true,
+      },
+    })
+
+    return result
+  } catch (error) {
+    if (error instanceof PrismaClientKnownRequestError) {
+      if (error.code === 'P2025') {
+        throw new NotFoundException('Item not found')
+      }
+    }
+    throw new Error(error)
   }
 }
 
@@ -86,4 +118,5 @@ export const AuctionItemRepository = {
   create,
   getItemById,
   unActive,
+  update,
 }
