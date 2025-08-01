@@ -2,12 +2,18 @@ import { NotFoundException, UnauthorizedException } from '@/exceptions'
 import { CreateAuctionItem } from '@/interfaces'
 import { AuctionItemRepository, AuctionRepository, CategoryRepository } from '@/repository'
 
-const create = async (auctionItem: CreateAuctionItem, userId: string) => {
-  const auction = await AuctionRepository.findAuctionById(auctionItem.auctionId, true)
+const getAuctionAndValidateUser = async (auctionId: string, userId: string) => {
+  const auction = await AuctionRepository.findAuctionById(auctionId, true)
 
   if (!auction) throw new NotFoundException('Leilão não encontrado')
 
   if (auction.user && auction.user.id !== userId) throw new UnauthorizedException('Usuário não autorizado')
+
+  return auction
+}
+
+const create = async (auctionItem: CreateAuctionItem, userId: string) => {
+  const auction = await getAuctionAndValidateUser(auctionItem.auctionId, userId)
 
   const category = await CategoryRepository.getCategoryById(auctionItem.categoryId)
 
@@ -22,6 +28,21 @@ const create = async (auctionItem: CreateAuctionItem, userId: string) => {
   return result
 }
 
+const unActiveItem = async (itemId: string, auctionId: string, userId: string) => {
+  await getAuctionAndValidateUser(auctionId, userId)
+
+  /**
+   * TODO
+   * validações futuras:
+   *  - validar status do leilão
+   *  - validar status do item
+   */
+  const result = await AuctionItemRepository.unActive(itemId)
+
+  return result
+}
+
 export const AuctionItemService = {
   create,
+  unActiveItem,
 }

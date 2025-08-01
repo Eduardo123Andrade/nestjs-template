@@ -1,7 +1,13 @@
 import { AuctionDTO } from '@/interfaces'
 import { AuctionItemService, AuctionService } from '@/services'
 import { HttpStatusCode } from '@/utils'
-import { validateAddAuctionItemSchemaBody, validateChanceAuctionStatusSchemaBody, validateCreateAuctionSchemaBody, validateEditAuctionSchemaBody } from '@/validations'
+import {
+  validateAddAuctionItemSchemaBody,
+  validateChanceAuctionStatusSchemaBody,
+  validateCreateAuctionSchemaBody,
+  validateEditAuctionSchemaBody,
+  validateUnActiveAuctionSchemaBody,
+} from '@/validations'
 import { AuctionView } from '@/view'
 import { AuctionItemView } from '@/view/auction'
 import { FastifyReply, FastifyRequest } from 'fastify'
@@ -83,6 +89,17 @@ const addAuctionItem = async (request: FastifyRequest, reply: FastifyReply) => {
   })
 }
 
+const unActiveItem = async (request: FastifyRequest, reply: FastifyReply) => {
+  const { auctionItemId, auctionId } = validateUnActiveAuctionSchemaBody(request.body)
+  const { sub: userId } = request.user
+
+  await AuctionItemService.unActiveItem(auctionItemId, auctionId, userId)
+
+  return reply.status(HttpStatusCode.OK).send({
+    message: 'Auction item unactive',
+  })
+}
+
 export const AuctionController = {
   create,
   cancel,
@@ -90,4 +107,5 @@ export const AuctionController = {
   publish,
   findAuctionByUserId,
   addAuctionItem,
+  unActiveItem,
 }
