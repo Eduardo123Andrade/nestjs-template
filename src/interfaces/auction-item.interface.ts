@@ -10,6 +10,10 @@ export interface AuctionItemDTO extends BaseEntity {
   initialValue: number
   position: number
   isActive: boolean
+  // TODO - validar ser realmente precisa desses items, ou puxo do banco sem eles
+  auctionId: string
+  categoryId: string
+  subcategoryId: string
   auction?: AuctionDTO
   category: CategoryDTO
   subcategory: SubcategoryDTO
@@ -31,4 +35,9 @@ export interface AuctionItemResponse extends Pick<AuctionItemDTO, 'name' | 'desc
   category: string
   subcategory: string
   auctionId: string
+}
+
+export interface UnActiveAuctionItem {
+  auctionId: string
+  auctionItemId: string
 }
