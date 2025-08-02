@@ -7,6 +7,7 @@ import {
   validateCreateAuctionSchemaBody,
   validateEditAuctionSchemaBody,
   validateUnActiveAuctionSchemaBody,
+  validateUpdateAuctionItemOrderSchemaBody,
   validateUpdateAuctionItemSchemaBody,
 } from '@/validations'
 import { AuctionView } from '@/view'
@@ -115,6 +116,20 @@ const updateItem = async (request: FastifyRequest, reply: FastifyReply) => {
   })
 }
 
+const updateItemOrder = async (request: FastifyRequest, reply: FastifyReply) => {
+  const { sub: userId } = request.user
+  const data = validateUpdateAuctionItemOrderSchemaBody(request.body)
+
+  const auction = await AuctionItemService.updateItemsOrder(data, userId)
+
+  const cleanData = AuctionView.createAuctionView(auction)
+
+  return reply.status(HttpStatusCode.OK).send({
+    message: 'Auction item updated',
+    data: cleanData,
+  })
+}
+
 export const AuctionController = {
   create,
   cancel,
@@ -124,4 +139,5 @@ export const AuctionController = {
   addAuctionItem,
   unActiveItem,
   updateItem,
+  updateItemOrder,
 }

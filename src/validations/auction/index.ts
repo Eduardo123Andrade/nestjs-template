@@ -1,3 +1,4 @@
+export { validateUpdateAuctionItemOrderSchemaBody } from './validate-update-auction-item-order.validation'
 export { validateAddAuctionItemSchemaBody } from './add-auction-item.validation'
 export { validateChanceAuctionStatusSchemaBody } from './change-auction-status.validation'
 export { validateCreateAuctionSchemaBody } from './create-auction.validation'

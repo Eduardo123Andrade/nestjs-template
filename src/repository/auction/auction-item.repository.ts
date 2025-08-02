@@ -1,5 +1,5 @@
 import { NotFoundException } from '@/exceptions'
-import { AuctionItemDTO, CreateAuctionItem, UpdateAuctionItem } from '@/interfaces'
+import { AuctionItemDTO, CreateAuctionItem, UpdateAuctionItem, UpdateItemsOrder } from '@/interfaces'
 import prisma from '@/lib/prisma'
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 
@@ -114,9 +114,26 @@ const update = async (data: UpdateAuctionItem): Promise<AuctionItemDTO> => {
   }
 }
 
+const updateItemsOrder = async (items: UpdateItemsOrder) => {
+  const { auctionId, items: itemsOrder } = items
+
+  const updatePromises = itemsOrder.map(async (item) => {
+    const { id, position } = item
+    await prisma.item.update({
+      where: { id, isActive: true, auctionId },
+      data: { position },
+    })
+  })
+
+  await Promise.all(updatePromises)
+
+  return true
+}
+
 export const AuctionItemRepository = {
   create,
   getItemById,
   unActive,
   update,
+  updateItemsOrder,
 }

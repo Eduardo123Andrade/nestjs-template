@@ -1,5 +1,5 @@
 import { BadRequestException, NotFoundException, UnauthorizedException } from '@/exceptions'
-import { CreateAuctionItem, UpdateAuctionItem } from '@/interfaces'
+import { AuctionDTO, CreateAuctionItem, UpdateAuctionItem, UpdateItemsOrder } from '@/interfaces'
 import { AuctionItemRepository, AuctionRepository, CategoryRepository } from '@/repository'
 
 const getAuctionAndValidateUser = async (auctionId: string, userId: string) => {
@@ -56,8 +56,38 @@ const update = async (data: UpdateAuctionItem, userId: string) => {
   return result
 }
 
+const updateItemsOrder = async (data: UpdateItemsOrder, userId: string): Promise<AuctionDTO> => {
+  const auction = await getAuctionAndValidateUser(data.auctionId, userId)
+
+  const activeItems = auction.items.filter((item) => item.isActive)
+
+  if (activeItems.length !== data.items.length) {
+    throw new BadRequestException('Invalid items length')
+  }
+
+  const itemsIds = data.items.map((item) => item.id)
+
+  const itemsFromDb = activeItems.filter((item) => itemsIds.includes(item.id))
+
+  if (itemsFromDb.length !== data.items.length) {
+    throw new NotFoundException('Some items not found')
+  }
+
+  await AuctionItemRepository.updateItemsOrder(data)
+
+  const _auction = await AuctionRepository.findAuctionById(data.auctionId, true)
+
+  const _activeItems = _auction.items.filter((item) => item.isActive)
+
+  return {
+    ..._auction,
+    items: _activeItems,
+  }
+}
+
 export const AuctionItemService = {
   create,
   unActiveItem,
   update,
+  updateItemsOrder,
 }

@@ -1,3 +1,4 @@
+export { UpdateAuctionItemsOrderSchema } from './update-auction-item-order.schema'
 export { AddAuctionItemSchema } from './add-auction-item.schema'
 export { ChangeAuctionSchema } from './change-auction-status.schema'
 export { CreateAuctionSchema } from './create-auction.schema'

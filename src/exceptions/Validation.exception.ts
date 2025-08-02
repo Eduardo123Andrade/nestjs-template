@@ -12,6 +12,8 @@ export const formatValidationError = (error: ZodIssue[]) => {
 
 export class ValidationException extends Exception {
   constructor(error: ZodError) {
+    console.log(JSON.stringify(error.stack, null, 2))
+    console.log(JSON.stringify(error, null, 2))
     super('Dados Invalidos', HttpStatusCode.BAD_REQUEST, formatValidationError(error.issues))
   }
 }

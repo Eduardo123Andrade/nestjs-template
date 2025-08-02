@@ -45,3 +45,11 @@ export interface UnActiveAuctionItem {
 export interface UpdateAuctionItem extends CreateAuctionItem {
   id: string
 }
+
+export interface UpdateItemsOrder {
+  auctionId: string
+  items: {
+    id: string
+    position: number
+  }[]
+}
