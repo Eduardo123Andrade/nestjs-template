@@ -32,7 +32,9 @@ export interface ImageDTO extends BaseEntity {
 }
 
 export interface AuctionItemResponse extends Pick<AuctionItemDTO, 'name' | 'description' | 'id' | 'position' | 'initialValue'> {
+  categoryId: string
   category: string
+  subcategoryId: string
   subcategory: string
   auctionId: string
 }

@@ -26,6 +26,7 @@ const create = async (createData: CreateAuctionDTO, userId: string): Promise<Auc
 }
 
 const findById = async (auctionId: string, includeUser = false) => {
+  if (!auctionId) throw new NotFoundException('Auction not found')
   const result = await AuctionRepository.findAuctionById(auctionId, includeUser)
 
   return result
@@ -95,10 +96,26 @@ const publish = async (auctionId: string, userId: string): Promise<AuctionDTO> =
   return result
 }
 
-const findAuctionByUserId = async (userId: string) => {
+const findAuctionByUserId = async (userId: string): Promise<AuctionDTO[]> => {
   const result = await AuctionRepository.findAuctionByUserId(userId)
 
-  return result
+  const data = result.map((item) => {
+    return {
+      ...item,
+      items: item.items.filter((item) => item.isActive),
+    }
+  })
+
+  return data
+}
+
+const getItemByAuctionId = async (auctionId: string, userId: string) => {
+  const result = await AuctionRepository.findAuctionById(auctionId, true)
+
+  if (result.user?.id !== userId) throw new UnauthorizedException('User not allowed to show this auction')
+
+  const items = result.items.filter((item) => item.isActive)
+  return items
 }
 
 export const AuctionService = {
@@ -108,4 +125,5 @@ export const AuctionService = {
   cancelAuction,
   publish,
   findAuctionByUserId,
+  getItemByAuctionId,
 }

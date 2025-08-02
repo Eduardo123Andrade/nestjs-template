@@ -130,6 +130,36 @@ const updateItemOrder = async (request: FastifyRequest, reply: FastifyReply) => 
   })
 }
 
+const getAuctionById = async (request: FastifyRequest, reply: FastifyReply) => {
+  // TODO - validar param router
+  const { auctionId } = request.params as { auctionId: string }
+
+  console.log({ auctionId })
+
+  const result = await AuctionService.findById(auctionId)
+
+  const cleanData = AuctionView.createAuctionView(result)
+
+  return reply.status(HttpStatusCode.OK).send({
+    message: 'Auction found',
+    data: cleanData,
+  })
+}
+
+const getItemsByAuctionId = async (request: FastifyRequest, reply: FastifyReply) => {
+  const { sub: userId } = request.user
+  const { auctionId } = request.params as { auctionId: string }
+
+  const result = await AuctionService.getItemByAuctionId(auctionId, userId)
+
+  const cleanData = AuctionItemView.getItemsByAuctionId(result, auctionId)
+
+  return reply.status(HttpStatusCode.OK).send({
+    message: 'Auction items found',
+    data: cleanData,
+  })
+}
+
 export const AuctionController = {
   create,
   cancel,
@@ -140,4 +170,6 @@ export const AuctionController = {
   unActiveItem,
   updateItem,
   updateItemOrder,
+  getAuctionById,
+  getItemsByAuctionId,
 }
