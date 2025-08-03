@@ -1,6 +1,6 @@
 import { AuctionDTO } from '@/interfaces'
 import { AuctionItemService, AuctionService } from '@/services'
-import { HttpStatusCode } from '@/utils'
+import { formatRawData, HttpStatusCode } from '@/utils'
 import {
   validateAddAuctionItemSchemaBody,
   validateChanceAuctionStatusSchemaBody,
@@ -13,6 +13,10 @@ import {
 import { AuctionView } from '@/view'
 import { AuctionItemView } from '@/view/auction'
 import { FastifyReply, FastifyRequest } from 'fastify'
+import fs from 'fs'
+import { writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { pipeline } from 'node:stream/promises'
 
 const create = async (request: FastifyRequest, reply: FastifyReply): Promise<AuctionDTO> => {
   const data = validateCreateAuctionSchemaBody(request.body)
@@ -76,18 +80,47 @@ const findAuctionByUserId = async (request: FastifyRequest, reply: FastifyReply)
 }
 
 const addAuctionItem = async (request: FastifyRequest, reply: FastifyReply) => {
-  const data = validateAddAuctionItemSchemaBody(request.body)
+  // const formDataRaw =
+  const formData = request.body ? request.body : formatRawData(await request.formData())
 
+  const data = validateAddAuctionItemSchemaBody(formData)
   const user = request.user
   user.sub
 
-  const result = await AuctionItemService.create(data, user.sub)
+  const _files = request.files()
 
-  const cleanData = AuctionItemView.addAuctionItem(result, data.auctionId)
+  // for await (const _file of _files) {
+  //   console.log(_file.filename)
+
+  //   if (_file) {
+  //     const directory = resolve(__dirname, '..', '..', 'uploads')
+  //     if (!fs.existsSync(directory)) fs.mkdirSync(directory, { recursive: true })
+
+  //     const fileName = `${Date.now()}-${_file.filename}`
+  //     console.log(fileName)
+  //     // await pipeline(_file?.file, fs.createWriteStream(resolve(directory, fileName)))
+  //   }
+  // await pipeline(part.file, fs.createWriteStream(part.filename))
+  // }
+
+  // Logic to single file
+  // if (_file) {
+  //   const directory = resolve(__dirname, '..', '..', 'uploads')
+  //   if (!fs.existsSync(directory)) fs.mkdirSync(directory, { recursive: true })
+
+  //   const fileName = `${Date.now()}-${_file.filename}`
+  //   await pipeline(_file?.file, fs.createWriteStream(resolve(directory, fileName)))
+  // }
+
+  // True logic, uncommit after
+  // const result = await AuctionItemService.create(data, user.sub)
+
+  // const cleanData = AuctionItemView.addAuctionItem(result, data.auctionId)
 
   return reply.status(HttpStatusCode.CREATED).send({
     message: 'Auction item added',
-    result: cleanData,
+    // result: cleanData,
+    data: {},
   })
 }
 
