@@ -11,5 +11,5 @@ export const registerPlugin = (app: FastifyInstance) => {
     // hook: 'onRequest', // Onde os cookies serão anexados ao objeto de solicitação (request) - pode ser 'onRequest' ou 'preHandler' - ver documentação do h'
   } as FastifyCookieOptions)
 
-  app.register(fastifyMultipart, { attachFieldsToBody: true })
+  // app.register(fastifyMultipart, { attachFieldsToBody: true })
 }

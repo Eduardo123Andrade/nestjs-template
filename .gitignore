@@ -18,3 +18,6 @@ yarn-error.log*
 pnpm-debug.log*
 
 /generated/prisma
+
+# Local image repository Images
+/uploads
