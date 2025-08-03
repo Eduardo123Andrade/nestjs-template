@@ -37,6 +37,7 @@
     "@fastify/cookie": "^11.0.2",
     "@fastify/cors": "^10.0.0",
     "@fastify/jwt": "^9.0.1",
+    "@fastify/multipart": "^9.0.3",
     "@prisma/client": "^6.8.2",
     "@types/nodemailer": "^6.4.17",
     "bcrypt": "^6.0.0",

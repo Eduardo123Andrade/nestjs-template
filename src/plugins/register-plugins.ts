@@ -1,6 +1,7 @@
 import { FastifyInstance } from 'fastify'
 import fastifyCookie, { FastifyCookieOptions } from '@fastify/cookie'
 import { ENVIRONMENT } from './../config'
+import fastifyMultipart from '@fastify/multipart'
 
 export const registerPlugin = (app: FastifyInstance) => {
   // app.use(require('./src/plugin').default)
@@ -9,4 +10,6 @@ export const registerPlugin = (app: FastifyInstance) => {
     options: { path: '/' }, // Opções padrão para todos os cookies, se quiser
     // hook: 'onRequest', // Onde os cookies serão anexados ao objeto de solicitação (request) - pode ser 'onRequest' ou 'preHandler' - ver documentação do h'
   } as FastifyCookieOptions)
+
+  app.register(fastifyMultipart)
 }
