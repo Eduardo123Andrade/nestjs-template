@@ -13,12 +13,10 @@ const saveImageFiles = async (files: MultipartFile[]): Promise<string[]> => {
   for (const file of files) {
     const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}-${file.filename}`
     const filePath = resolve(directory, fileName)
-    const relativePath = `uploads/${fileName}`
-
-    console.log(file.filename)
+    // const relativePath = `uploads/${fileName}`
 
     await pipeline(file.file, fs.createWriteStream(filePath))
-    savedPaths.push(relativePath)
+    savedPaths.push(filePath)
   }
 
   return savedPaths
