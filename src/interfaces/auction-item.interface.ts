@@ -1,4 +1,4 @@
-import { Auction } from './../../node_modules/.prisma/client/index.d'
+import { MultipartFile } from '@fastify/multipart'
 import { AuctionDTO } from './auction.interface'
 import { BaseEntity } from './base-entity.interface'
 import { CategoryDTO } from './category.interface'
@@ -24,6 +24,7 @@ export interface CreateAuctionItem extends Pick<AuctionItemDTO, 'name' | 'descri
   auctionId: string
   categoryId: string
   subcategoryId: string
+  images: MultipartFile[]
 }
 
 export interface ImageDTO extends BaseEntity {
