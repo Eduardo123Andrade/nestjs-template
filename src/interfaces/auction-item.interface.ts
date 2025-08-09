@@ -3,6 +3,7 @@ import { AuctionDTO } from './auction.interface'
 import { BaseEntity } from './base-entity.interface'
 import { CategoryDTO } from './category.interface'
 import { SubcategoryDTO } from './subcategory.interface'
+import { ImageDTO } from './image.interface'
 
 export interface AuctionItemDTO extends BaseEntity {
   name: string
@@ -25,11 +26,6 @@ export interface CreateAuctionItem extends Pick<AuctionItemDTO, 'name' | 'descri
   categoryId: string
   subcategoryId: string
   images: MultipartFile[]
-}
-
-export interface ImageDTO extends BaseEntity {
-  url: string
-  itemId: string
 }
 
 export interface AuctionItemResponse extends Pick<AuctionItemDTO, 'name' | 'description' | 'id' | 'position' | 'initialValue'> {
