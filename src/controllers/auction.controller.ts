@@ -1,6 +1,6 @@
 import { AuctionDTO } from '@/interfaces'
 import { AuctionItemService, AuctionService } from '@/services'
-import { HttpStatusCode } from '@/utils'
+import { formatMultipartIntoData, HttpStatusCode } from '@/utils'
 import {
   validateAddAuctionItemSchemaBody,
   validateChanceAuctionStatusSchemaBody,
@@ -76,18 +76,17 @@ const findAuctionByUserId = async (request: FastifyRequest, reply: FastifyReply)
 }
 
 const addAuctionItem = async (request: FastifyRequest, reply: FastifyReply) => {
-  const data = validateAddAuctionItemSchemaBody(request.body)
+  const { sub: userId } = request.user
+  const { formData, images } = await formatMultipartIntoData(request.parts())
 
-  const user = request.user
-  user.sub
+  const validatedData = validateAddAuctionItemSchemaBody({ ...formData, images })
+  const result = await AuctionItemService.create(validatedData, userId, images)
 
-  const result = await AuctionItemService.create(data, user.sub)
-
-  const cleanData = AuctionItemView.addAuctionItem(result, data.auctionId)
+  const cleanData = AuctionItemView.addAuctionItem(result, validatedData.auctionId)
 
   return reply.status(HttpStatusCode.CREATED).send({
     message: 'Auction item added',
-    result: cleanData,
+    data: cleanData,
   })
 }
 

@@ -3,7 +3,7 @@ import { AuctionItemDTO, CreateAuctionItem, UpdateAuctionItem, UpdateItemsOrder 
 import prisma from '@/lib/prisma'
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 
-const create = async (auctionItem: CreateAuctionItem, position: number): Promise<AuctionItemDTO> => {
+const create = async (auctionItem: CreateAuctionItem, position: number, imagePaths: string[] = []): Promise<AuctionItemDTO> => {
   const data = {
     ...auctionItem,
     position: position,
@@ -13,7 +13,14 @@ const create = async (auctionItem: CreateAuctionItem, position: number): Promise
   }
 
   const result = await prisma.item.create({
-    data,
+    data: {
+      ...data,
+      images: {
+        create: imagePaths.map(path => ({
+          url: path,
+        }))
+      }
+    },
     include: {
       category: {
         include: {
@@ -21,6 +28,7 @@ const create = async (auctionItem: CreateAuctionItem, position: number): Promise
         },
       },
       subcategory: true,
+      images: true,
     },
   })
 

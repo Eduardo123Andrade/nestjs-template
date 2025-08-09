@@ -1,6 +1,8 @@
 import { BadRequestException, NotFoundException, UnauthorizedException } from '@/exceptions'
 import { AuctionDTO, CreateAuctionItem, UpdateAuctionItem, UpdateItemsOrder } from '@/interfaces'
 import { AuctionItemRepository, AuctionRepository, CategoryRepository } from '@/repository'
+import { ImageUploadService } from '../image-upload.service'
+import { MultipartFile } from '@fastify/multipart'
 
 const getAuctionAndValidateUser = async (auctionId: string, userId: string) => {
   const auction = await AuctionRepository.findAuctionById(auctionId, true)
@@ -12,7 +14,7 @@ const getAuctionAndValidateUser = async (auctionId: string, userId: string) => {
   return auction
 }
 
-const create = async (auctionItem: CreateAuctionItem, userId: string) => {
+const create = async (auctionItem: CreateAuctionItem, userId: string, files?: MultipartFile[]) => {
   const auction = await getAuctionAndValidateUser(auctionItem.auctionId, userId)
 
   const category = await CategoryRepository.getCategoryById(auctionItem.categoryId)
@@ -23,7 +25,11 @@ const create = async (auctionItem: CreateAuctionItem, userId: string) => {
 
   const position = auction.items.length + 1
 
-  const result = await AuctionItemRepository.create(auctionItem, position)
+  let imagePaths: string[] = []
+
+  imagePaths = await ImageUploadService.saveImageFiles(auctionItem.images)
+
+  const result = await AuctionItemRepository.create(auctionItem, position, imagePaths)
 
   return result
 }
