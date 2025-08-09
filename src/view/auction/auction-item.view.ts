@@ -1,4 +1,5 @@
 import { AuctionItemDTO, AuctionItemResponse } from '@/interfaces'
+import { ImageView } from '@/view'
 
 export const addAuctionItem = (data: AuctionItemDTO, auctionId: string): AuctionItemResponse => {
   const result = {
@@ -12,6 +13,7 @@ export const addAuctionItem = (data: AuctionItemDTO, auctionId: string): Auction
     position: data.position,
     initialValue: data.initialValue,
     auctionId: auctionId,
+    images: ImageView.formatImages(data.images || []),
   }
 
   return result
