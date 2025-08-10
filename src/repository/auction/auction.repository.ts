@@ -43,6 +43,7 @@ const findAuctionById = async (auctionId: string, includeUser = false): Promise<
             },
           },
           subcategory: true,
+          images: true,
         },
       },
       user: includeUser,

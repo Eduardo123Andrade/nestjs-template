@@ -1,23 +1,29 @@
 import { MultipartFile } from '@fastify/multipart'
 
-export const formatMultipartIntoData = async (parts: AsyncIterableIterator<any>) => {
+export const formatMultipartIntoData = (body: any) => {
   const formData: Record<string, any> = {}
   const images: MultipartFile[] = []
 
-  for await (const part of parts) {
-    if (part.type === 'file') {
-      images.push(part)
-    } else {
-      const numValue = Number(part.value)
-      const processedValue = Number.isSafeInteger(numValue) ? numValue : part.value
+  for (const [key, value] of Object.entries(body)) {
+    if (Array.isArray(value)) {
+      // Se for array (como images), separa arquivos dos campos
+      const files = value.filter((item: any) => item.type === 'file')
+      const fields = value.filter((item: any) => item.type === 'field')
       
-      if (formData[part.fieldname]) {
-        formData[part.fieldname] = Array.isArray(formData[part.fieldname]) 
-          ? [...formData[part.fieldname], processedValue]
-          : [formData[part.fieldname], processedValue]
-      } else {
-        formData[part.fieldname] = processedValue
+      if (files.length > 0) {
+        images.push(...files)
       }
+      if (fields.length > 0) {
+        formData[key] = fields.map((field: any) => {
+          const numValue = Number(field.value)
+          return Number.isSafeInteger(numValue) ? numValue : field.value
+        })
+      }
+    } else if (value.type === 'file') {
+      images.push(value)
+    } else if (value.type === 'field') {
+      const numValue = Number(value.value)
+      formData[key] = Number.isSafeInteger(numValue) ? numValue : value.value
     }
   }
 

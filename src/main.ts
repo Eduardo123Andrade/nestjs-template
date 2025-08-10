@@ -24,7 +24,7 @@ app.register(fastifyJwt, {
 app.register(cors, {
   origin: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
-  allowedHeaders: ['Authorization', 'Content-Type'],
+  allowedHeaders: ['Authorization', 'Content-Type', 'Content-Length', 'Accept', 'Accept-Encoding'],
   credentials: true,
 })
 

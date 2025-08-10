@@ -77,11 +77,10 @@ const findAuctionByUserId = async (request: FastifyRequest, reply: FastifyReply)
 
 const addAuctionItem = async (request: FastifyRequest, reply: FastifyReply) => {
   const { sub: userId } = request.user
-  const { formData, images } = await formatMultipartIntoData(request.parts())
+  const { formData, images } = formatMultipartIntoData(request.body)
 
   const validatedData = validateAddAuctionItemSchemaBody({ ...formData, images })
   const result = await AuctionItemService.create(validatedData, userId, images)
-
   const cleanData = AuctionItemView.addAuctionItem(result, validatedData.auctionId)
 
   return reply.status(HttpStatusCode.CREATED).send({
@@ -132,8 +131,6 @@ const updateItemOrder = async (request: FastifyRequest, reply: FastifyReply) => 
 const getAuctionById = async (request: FastifyRequest, reply: FastifyReply) => {
   // TODO - validar param router
   const { auctionId } = request.params as { auctionId: string }
-
-  console.log({ auctionId })
 
   const result = await AuctionService.findById(auctionId)
 
