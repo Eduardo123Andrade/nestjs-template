@@ -15,9 +15,36 @@ services:
     networks:
       - app-network
 
+  file-server:
+    container_name: file-server
+    image: nginx:alpine
+    ports:
+      - "9000:80"
+    volumes:
+      - images_data:/usr/share/nginx/html/uploads
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  file-api:
+    container_name: file-api
+    image: node:18-alpine
+    ports:
+      - "3001:3001"
+    volumes:
+      - images_data:/uploads
+      - ./file-api:/app
+    working_dir: /app
+    command: node server.js
+    networks:
+      - app-network
+    restart: unless-stopped
+
 networks:
   app-network:
     driver: bridge
 
 volumes:
   postgres_data:
+  images_data:
