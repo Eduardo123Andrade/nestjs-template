@@ -26,7 +26,7 @@ const verifyUserToken = async (request: FastifyRequest, done: HookHandlerDoneFun
 export const onRequestHook = (request: FastifyRequest, reply: FastifyReply, done: HookHandlerDoneFunction) => {
   const path = request.url
 
-  if (path !== '/auth/validate-token' && (path.includes('/auth') || path === '/users/active-user')) {
+  if ((path !== '/auth/validate-token' && (path.includes('/auth') || path === '/users/active-user')) || path === '/healthCheck') {
     return done()
   }
 
