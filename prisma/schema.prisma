@@ -26,6 +26,7 @@ model User {
   status          UserStatus        @relation(fields: [statusId], references: [id])
   ActiveUserToken ActiveUserToken[]
   SessionToken    SessionToken[]
+  Auction         Auction[]
 
   @@map("users")
 }
@@ -47,7 +48,7 @@ model ActiveUserToken {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  user User @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("active_user_token")
 }
@@ -63,4 +64,97 @@ model SessionToken {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("session_token")
+}
+
+model Auction {
+  id          String   @id @default(uuid())
+  title       String   @db.VarChar(100)
+  description String   @db.VarChar(5000)
+  releaseDate DateTime @map("release_date")
+  finishDate  DateTime @map("finish_date")
+  statusId    String   @map("status_id")
+  userId      String   @map("user_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at")
+
+  status AuctionStatus @relation(fields: [statusId], references: [id])
+  user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items Item[]
+
+  @@map("auctions")
+}
+
+model AuctionStatus {
+  id          String   @id @default(uuid())
+  description String   @unique
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  Auction Auction[]
+
+  @@map("auction_status")
+}
+
+model Item {
+  id            String @id @default(uuid())
+  auctionId     String @map("auction_id")
+  categoryId    String @map("category_id")
+  subcategoryId String @map("subcategory_id")
+
+  name         String   @map("name") @db.VarChar(100)
+  description  String   @map("description") @db.VarChar(5000)
+  initialValue Int      @map("initial_value")
+  position     Int      @map("position")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  images          Image[]
+  category        Category    @relation(fields: [categoryId], references: [id])
+  subcategory     Subcategory @relation(fields: [subcategoryId], references: [id])
+  auction         Auction     @relation(fields: [auctionId], references: [id])
+  @@map("item")
+}
+
+model Category {
+  id String @id @default(uuid())
+
+  isActive  Boolean  @default(true) @map("is_active")
+  category  String   @unique @db.VarChar(100)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  items           Item[]
+  subcategories   Subcategory[]
+
+  @@map("category")
+}
+
+model Subcategory {
+  id         String @id @default(uuid())
+  categoryId String @map("category_id")
+
+  isActive    Boolean  @default(true) @map("is_active")
+  subcategory String   @unique @db.VarChar(100)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  items           Item[]
+
+  category        Category    @relation(fields: [categoryId], references: [id])
+
+  @@map("subcategory")
+}
+
+model Image {
+  id     String @id @default(uuid())
+  itemId String @map("item_id")
+
+  url       String   @map("url")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  item        Item     @relation(fields: [itemId], references: [id])
+
+  @@map("image")
 }
