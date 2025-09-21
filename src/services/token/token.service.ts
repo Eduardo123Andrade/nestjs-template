@@ -4,7 +4,7 @@
 // TODO - verificar essas chamadas de eslint em codigo de terceiro
 
 import prisma from '@/lib/prisma'
-import { UserRepository } from '@/repository'
+import { TokenRepository, UserRepository } from '@/repository'
 import { generateRandomNumber } from '@/utils'
 
 const generateRecoverPasswordToken = async (userId: string): Promise<string> => {
@@ -27,4 +27,8 @@ const generateRecoverPasswordToken = async (userId: string): Promise<string> => 
   return parseToken
 }
 
-export const TokenService = { generateRecoverPasswordToken }
+const validateRecoverPasswordToken = async (token: string, userId: string) => {
+  return await TokenRepository.validateRecoverPasswordToken(token, userId)
+}
+
+export const TokenService = { generateRecoverPasswordToken, validateRecoverPasswordToken }
