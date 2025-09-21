@@ -7,4 +7,5 @@ export const authRouter = (app: FastifyInstance) => {
   app.post('/resend-activation-token', AuthController.resendActiveToken)
   app.get('/validate-token', AuthController.validateToken)
   app.post('/verify-exists-user-by-email', AuthController.verifyExistsUserByEmail)
+  app.post('/recover-password', AuthController.recoverPassword)
 }

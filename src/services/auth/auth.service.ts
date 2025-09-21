@@ -4,6 +4,8 @@ import { sendActivationEmail, sendRecoverPasswordEmail } from '../user-email.ser
 import { UserStatus } from '@/utils'
 import { BadRequestException } from '@/exceptions'
 import { TokenService } from '../token'
+import { RecoverPasswordDto } from '@/interfaces'
+import { UserService } from '../user'
 
 const generatePayload = (userId: string, expires = ENVIRONMENT.JWT_ACCESS_EXPIRATION_DAYS) => {
   const dateToExpires = new Date()
@@ -58,10 +60,19 @@ const verifyExistsUserByEmail = async (email: string): Promise<boolean> => {
   return !!user
 }
 
+const recoverPassword = async (data: RecoverPasswordDto) => {
+  const user = await UserRepository.findByEmail(data.email)
+
+  await TokenService.validateRecoverPasswordToken(data.token, user.id)
+
+  return await UserService.updatePassword(data)
+}
+
 export const AuthService = {
   generatePayload,
   createToken,
   validateToken,
   resendActivationToken,
   verifyExistsUserByEmail,
+  recoverPassword,
 }
