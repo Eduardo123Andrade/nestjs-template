@@ -18,5 +18,5 @@ export const ENVIRONMENT = {
   JWT_ACCESS_EXPIRATION_DAYS: process.env.JWT_ACCESS_EXPIRATION_DAYS ? Number.parseInt(process.env.JWT_ACCESS_EXPIRATION_DAYS) : 0,
   JWT_REFRESH_EXPIRATION_DAYS: process.env.JWT_REFRESH_EXPIRATION_DAYS ? Number.parseInt(process.env.JWT_REFRESH_EXPIRATION_DAYS) : 0,
   IS_PRODUCTION: process.env.NODE_ENV === 'production',
-  // PORT: process.env.PORT || 3333
+  FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:3000',
 }
