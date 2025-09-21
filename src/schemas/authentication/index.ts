@@ -1,4 +1,5 @@
-export { VerifyExistsUserByEmailSchema } from './verify-exists-user-by-email.schema'
 export { CreateUserSchema } from './user.schema'
-export { UserLoginSchema } from './login.schema'
+export { RecoverPasswordSchema } from './recover-password.schema'
 export { ResendActivationTokenSchema } from './resen-activation-token.schema'
+export { UserLoginSchema } from './login.schema'
+export { VerifyExistsUserByEmailSchema } from './verify-exists-user-by-email.schema'
