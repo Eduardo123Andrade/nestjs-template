@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-empty-object-type */
+// TODO - verificar essas chamadas de eslint em interfaces
 import { UserStatus } from '@/types'
 import { UserStatusDTO } from './status/user-status.interface'
 import { BaseEntity } from './base-entity.interface'
@@ -23,3 +25,10 @@ export interface UserResponse extends Pick<UserDto, 'name' | 'email' | 'phone'> 
 export interface UserLoginDto extends Pick<UserDto, 'email' | 'password'> {}
 
 export interface ResendActivationTokenLoginDto extends Pick<UserDto, 'email'> {}
+
+export interface VerifyExistsUserByEmailDto extends Pick<UserDto, 'email'> {}
+
+export interface RecoverPasswordDto extends Pick<UserDto, 'email' | 'password'> {
+  token: string
+  confirmPassword: string
+}
