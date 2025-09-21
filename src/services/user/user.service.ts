@@ -1,6 +1,6 @@
 import { BadRequestException } from '@/exceptions'
 import { isOlder } from './../../utils/validate-age'
-import { CreateUserDto, UserDto } from '@/interfaces'
+import { CreateUserDto, RecoverPasswordDto, UserDto } from '@/interfaces'
 import { ActiveUserRepository, UserRepository } from '@/repository'
 import { encoder, isActiveTokenExpired } from '@/utils'
 import { sendActivationEmail } from '../user-email.service'
@@ -56,8 +56,22 @@ const login = async (email: string, password: string): Promise<UserDto> => {
   return user
 }
 
+const updatePassword = async (data: RecoverPasswordDto) => {
+  const { email, password, confirmPassword } = data
+
+  if (password !== confirmPassword) throw new BadRequestException('As senhas não coincidem')
+
+  const user = await UserRepository.findByEmail(email)
+
+  const encodedPassword = await encoder.codify(password)
+  const updatedUser = await UserRepository.updatePassword(user.id, encodedPassword)
+
+  return updatedUser
+}
+
 export const UserService = {
   create,
   activeUser,
   login,
+  updatePassword,
 }

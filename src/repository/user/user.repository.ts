@@ -5,6 +5,7 @@ import { UserStatus } from '@/utils'
 import { UserStatusRepository } from './user-status.repository'
 import { UserStatus as IUserStatus } from '@/types'
 import { ActiveUserRepository } from './active-user.repository'
+import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 
 const parseData = (data: any) => {
   const { status, ...user } = data
@@ -38,7 +39,7 @@ const create = async (data: CreateUserDto) => {
       token,
     }
   } catch (error) {
-    if (error.code === 'P2002') throw new ConflictException('User already exists')
+    if (error instanceof PrismaClientKnownRequestError && error.code === 'P2002') throw new ConflictException('User already exists')
     throw error
   }
 }
@@ -86,10 +87,29 @@ const findByEmail = async (email: string): Promise<UserDto> => {
   return result
 }
 
+const updatePassword = async (userId: string, password: string): Promise<UserDto> => {
+  const user = await findById(userId)
+
+  const 
+
+  const result = await prisma.user.update({
+    where: { id: user.id },
+    data: {
+      password,
+    },
+    include: {
+      status: true,
+    },
+  })
+
+  return result
+}
+
 export const UserRepository = {
   activeUser,
   create,
   findByEmail,
   findById,
   findByCpf,
+  updatePassword,
 }
