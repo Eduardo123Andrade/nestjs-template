@@ -1,3 +1,4 @@
+import { ENVIRONMENT } from '@/config'
 import { emailService } from './email.service'
 
 interface SendActivationEmail {
@@ -24,11 +25,33 @@ export const sendActivationEmail = async (data: SendActivationEmail): Promise<bo
 
 export const sendRecoverPasswordEmail = async (data: SendActivationEmail): Promise<boolean> => {
   const subject = 'Recuperação de senha'
+  // TODO - validar com thaisa essa ideia ou gerar um jwt
+  const resetUrl = `${ENVIRONMENT.FRONTEND_URL}/reset-password?token=${data.token}&email=${data.userEmail}`
+
   const html = `
     <h1>Olá ${data.userName},</h1>
     <p>Recebemos uma solicitação para redefinir sua senha.</p>
-    <p>Use o código a seguir para redefinir sua senha: <strong>${data.token}</strong></p>
-    <p>Este código expira em 1 hora.</p>
+    <p>Clique no link abaixo para redefinir sua senha:</p>
+    <p>
+      <a href="${resetUrl}" style="
+        background-color: #4CAF50;
+        border: none;
+        color: white;
+        padding: 15px 32px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        margin: 4px 2px;
+        cursor: pointer;
+        border-radius: 4px;
+      ">
+        Redefinir Senha
+      </a>
+    </p>
+    <p>Ou copie e cole o seguinte link no seu navegador:</p>
+    <p><strong>${resetUrl}</strong></p>
+    <p>Este link expira em 1 hora.</p>
     <p>Se você não solicitou essa alteração, ignore este e-mail.</p>
   `
 
