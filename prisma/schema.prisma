@@ -23,10 +23,11 @@ model User {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  status          UserStatus        @relation(fields: [statusId], references: [id])
-  ActiveUserToken ActiveUserToken[]
-  SessionToken    SessionToken[]
-  Auction         Auction[]
+  status               UserStatus             @relation(fields: [statusId], references: [id])
+  ActiveUserToken      ActiveUserToken[]
+  SessionToken         SessionToken[]
+  Auction              Auction[]
+  RecoverPasswordToken RecoverPasswordToken[]
 
   @@map("users")
 }
@@ -79,7 +80,7 @@ model Auction {
 
   status AuctionStatus @relation(fields: [statusId], references: [id])
   user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  items Item[]
+  items  Item[]
 
   @@map("auctions")
 }
@@ -109,10 +110,11 @@ model Item {
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
 
-  images          Image[]
-  category        Category    @relation(fields: [categoryId], references: [id])
-  subcategory     Subcategory @relation(fields: [subcategoryId], references: [id])
-  auction         Auction     @relation(fields: [auctionId], references: [id])
+  images      Image[]
+  category    Category    @relation(fields: [categoryId], references: [id])
+  subcategory Subcategory @relation(fields: [subcategoryId], references: [id])
+  auction     Auction     @relation(fields: [auctionId], references: [id])
+
   @@map("item")
 }
 
@@ -124,8 +126,8 @@ model Category {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  items           Item[]
-  subcategories   Subcategory[]
+  items         Item[]
+  subcategories Subcategory[]
 
   @@map("category")
 }
@@ -139,9 +141,9 @@ model Subcategory {
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
 
-  items           Item[]
+  items Item[]
 
-  category        Category    @relation(fields: [categoryId], references: [id])
+  category Category @relation(fields: [categoryId], references: [id])
 
   @@map("subcategory")
 }
@@ -154,7 +156,20 @@ model Image {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  item        Item     @relation(fields: [itemId], references: [id])
+  item Item @relation(fields: [itemId], references: [id])
 
   @@map("image")
+}
+
+model RecoverPasswordToken {
+  id        String   @id @default(uuid())
+  token     String
+  userId    String   @map("user_id")
+  isValid   Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("recover_password_token")
 }
