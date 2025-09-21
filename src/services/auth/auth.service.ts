@@ -42,9 +42,15 @@ const resendActivationToken = async (email: string) => {
   })
 }
 
+const verifyExistsUserByEmail = async (email: string): Promise<boolean> => {
+  const user = await UserRepository.findByEmail(email)
+  return !!user
+}
+
 export const AuthService = {
   generatePayload,
   createToken,
   validateToken,
   resendActivationToken,
+  verifyExistsUserByEmail,
 }

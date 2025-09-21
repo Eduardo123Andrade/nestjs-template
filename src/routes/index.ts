@@ -6,7 +6,7 @@ import { healthCheckRouter } from './health-check.route'
 import { subcategoryRouter } from './subcategory.route'
 import { usersRouter } from './users.route'
 
-export const registerRouter = async (app: FastifyInstance) => {
+export const registerRouter = (app: FastifyInstance) => {
   app.register(healthCheckRouter)
   app.register(usersRouter, { prefix: '/users' })
   app.register(authRouter, { prefix: '/auth' })

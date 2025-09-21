@@ -1,7 +1,7 @@
 import { ENVIRONMENT } from '@/config'
 import { AuthService, UserService } from '@/services'
 import { HttpStatusCode } from '@/utils'
-import { validateCreateUserSchemaBody, validateLoginUserSchemaBody, validateResendActivationTokenSchemaBody } from '@/validations'
+import { validateCreateUserSchemaBody, validateLoginUserSchemaBody, validateResendActivationTokenSchemaBody, validateVerifyExistsUserByEmailSchemaSchemaBody } from '@/validations'
 import { TokenView, UserView } from '@/view'
 import { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 
@@ -52,4 +52,11 @@ const validateToken = async (_request: FastifyRequest, reply: FastifyReply) => {
   return reply.status(HttpStatusCode.OK).send()
 }
 
-export const AuthController = { login, signUp, resendActiveToken, validateToken }
+const verifyExistsUserByEmail = async (request: FastifyRequest, reply: FastifyReply) => {
+  const { email } = validateVerifyExistsUserByEmailSchemaSchemaBody(request.body)
+  const exists = await AuthService.verifyExistsUserByEmail(email)
+
+  return reply.status(HttpStatusCode.OK).send({ exists })
+}
+
+export const AuthController = { login, signUp, resendActiveToken, validateToken, verifyExistsUserByEmail }
