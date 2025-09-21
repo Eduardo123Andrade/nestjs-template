@@ -26,7 +26,7 @@ export const sendActivationEmail = async (data: SendActivationEmail): Promise<bo
 export const sendRecoverPasswordEmail = async (data: SendActivationEmail): Promise<boolean> => {
   const subject = 'Recuperação de senha'
   // TODO - validar com thaisa essa ideia ou gerar um jwt
-  const resetUrl = `${ENVIRONMENT.FRONTEND_URL}/reset-password?token=${data.token}&email=${data.userEmail}`
+  const resetUrl = `${ENVIRONMENT.FRONTEND_URL}/authentication/recover-password?token=${data.token}&email=${data.userEmail}`
 
   const html = `
     <h1>Olá ${data.userName},</h1>
