@@ -90,8 +90,6 @@ const findByEmail = async (email: string): Promise<UserDto> => {
 const updatePassword = async (userId: string, password: string): Promise<UserDto> => {
   const user = await findById(userId)
 
-  const 
-
   const result = await prisma.user.update({
     where: { id: user.id },
     data: {
