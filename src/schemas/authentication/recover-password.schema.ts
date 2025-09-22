@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 export const RecoverPasswordSchema = z.object({
-  email: z.string({ message: 'Email obrigatorio' }).email({ message: 'Email inválido' }),
+  userId: z.string({ message: 'Id é obrigatorio' }).uuid({ message: 'Id inválido' }),
   token: z
     .string()
     // TODO - corrigir mensagem - resposta vindo em ingles

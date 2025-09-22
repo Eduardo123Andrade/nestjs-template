@@ -6,6 +6,7 @@ interface SendActivationEmail {
   userName: string
   userEmail: string
   token: string
+  userId: string // Adicionando userId
 }
 
 export const sendActivationEmail = async (data: SendActivationEmail): Promise<boolean> => {
@@ -26,16 +27,13 @@ export const sendActivationEmail = async (data: SendActivationEmail): Promise<bo
 
 export const sendRecoverPasswordEmail = async (data: SendActivationEmail): Promise<boolean> => {
   const subject = 'Recuperação de senha'
-  // TODO - validar com thaisa essa ideia ou gerar um jwt
   const jwtPayload = {
     token: data.token,
-    email: data.userEmail,
+    userId: data.userId, // Usando userId ao invés de email
     expiresIn: new Date(Date.now() + 3600000), // 1 hora
   }
 
   const token = jwt.sign(jwtPayload, ENVIRONMENT.JWT_SECRET, { expiresIn: '1h' })
-
-  // const jwt = sign(jwtPayload, ENVIRONMENT.JWT_SECRET, { expiresIn: '1h' })
   const resetUrl = `${ENVIRONMENT.FRONTEND_URL}/authentication/recover-password?token=${token}`
 
   const html = `
