@@ -14,4 +14,6 @@ export const auctionRoute = async (app: FastifyInstance) => {
 
   app.get('/:auctionId', AuctionController.getAuctionById)
   app.get('/get-items/:auctionId', AuctionController.getItemsByAuctionId)
+
+  app.delete('/:auctionId', AuctionController.deleteAuction)
 }

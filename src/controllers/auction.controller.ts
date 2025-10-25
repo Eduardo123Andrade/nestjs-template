@@ -156,6 +156,18 @@ const getItemsByAuctionId = async (request: FastifyRequest, reply: FastifyReply)
   })
 }
 
+const deleteAuction = async (request: FastifyRequest, reply: FastifyReply) => {
+  const { sub: userId } = request.user
+  const { auctionId } = request.params as { auctionId: string }
+
+  const deleted = await AuctionService.deleteAuction(auctionId, userId)
+
+  return reply.status(HttpStatusCode.OK).send({
+    message: 'Auction deleted',
+    data: { deleted },
+  })
+}
+
 export const AuctionController = {
   create,
   cancel,
@@ -168,4 +180,5 @@ export const AuctionController = {
   updateItemOrder,
   getAuctionById,
   getItemsByAuctionId,
+  deleteAuction,
 }
