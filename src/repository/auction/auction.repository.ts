@@ -6,7 +6,8 @@ import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 import { NotFoundException } from '@/exceptions'
 
 const create = async (createData: CreateAuctionDTO, userId: string): Promise<AuctionDTO> => {
-  const status = await AuctionStatusRepository.getStatusByDescription(AuctionStatus.CREATED)
+  const status = await AuctionStatusRepository.getStatusByDescription(AuctionStatus.CREATING)
+
   const auctionDataToSave = {
     ...createData,
     statusId: status.id,
@@ -202,6 +203,23 @@ const getAuctionByItemId = async (itemId: string): Promise<AuctionDTO> => {
   return _result
 }
 
+const deleteAuction = async (auctionId: string): Promise<boolean> => {
+  const result = await prisma.auction.delete({
+    where: {
+      id: auctionId,
+    },
+    include: {
+      items: {
+        include: {
+          images: true,
+        },
+      },
+    },
+  })
+
+  return !!result
+}
+
 export const AuctionRepository = {
   cancelAuction,
   create,
@@ -210,4 +228,5 @@ export const AuctionRepository = {
   publish,
   findAuctionByUserId,
   getAuctionByItemId,
+  deleteAuction,
 }
