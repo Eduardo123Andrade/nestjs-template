@@ -13,6 +13,18 @@ const getStatusByDescription = async (description: AuctionStatus): Promise<Aucti
   return status
 }
 
+const getAllActiveStatus = async (): Promise<AuctionStatusDTO[]> => {
+  const statusList = await prisma.auctionStatus.findMany({
+    select: {
+      id: true,
+      description: true,
+    },
+  })
+
+  return statusList
+}
+
 export const AuctionStatusRepository = {
   getStatusByDescription,
+  getAllActiveStatus,
 }

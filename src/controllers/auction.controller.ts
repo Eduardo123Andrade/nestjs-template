@@ -66,6 +66,9 @@ const publish = async (request: FastifyRequest, reply: FastifyReply) => {
 const findAuctionByUserId = async (request: FastifyRequest, reply: FastifyReply) => {
   const { sub: userId } = request.user
 
+  const filters = request.query ?? []
+  console.log(filters)
+
   const result = await AuctionService.findAuctionByUserId(userId)
 
   const cleanData = AuctionView.findAuctionByUserIdView(result)
