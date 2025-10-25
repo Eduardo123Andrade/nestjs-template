@@ -80,7 +80,7 @@ model Auction {
 
   status AuctionStatus @relation(fields: [statusId], references: [id])
   user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  items  Item[]
+  Item   Item[]
 
   @@map("auctions")
 }
@@ -113,7 +113,7 @@ model Item {
   images      Image[]
   category    Category    @relation(fields: [categoryId], references: [id])
   subcategory Subcategory @relation(fields: [subcategoryId], references: [id])
-  auction     Auction     @relation(fields: [auctionId], references: [id])
+  auction     Auction     @relation(fields: [auctionId], references: [id], onDelete: Cascade)
 
   @@map("item")
 }
@@ -156,7 +156,7 @@ model Image {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  item Item @relation(fields: [itemId], references: [id])
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
 
   @@map("image")
 }
