@@ -159,6 +159,7 @@ const findAuctionByUserId = async (userId: string, auctionFilter?: AuctionFilter
       status: true,
       items: {
         include: {
+          images: true,
           category: {
             include: {
               subcategories: true,
