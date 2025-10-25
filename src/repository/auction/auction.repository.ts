@@ -1,9 +1,10 @@
-import { AuctionDTO, CreateAuctionDTO, UpdateAuctionDTO } from '@/interfaces'
+import { AuctionDTO, AuctionFilter, CreateAuctionDTO, UpdateAuctionDTO } from '@/interfaces'
 import prisma from '@/lib/prisma'
 import { AuctionStatus } from '@/utils'
 import { AuctionStatusRepository } from './auction-status.repository'
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 import { NotFoundException } from '@/exceptions'
+import { access } from 'fs'
 
 const create = async (createData: CreateAuctionDTO, userId: string): Promise<AuctionDTO> => {
   const status = await AuctionStatusRepository.getStatusByDescription(AuctionStatus.CREATING)
@@ -146,10 +147,13 @@ const publish = async (auctionId: string): Promise<AuctionDTO> => {
   return _result
 }
 
-const findAuctionByUserId = async (userId: string): Promise<AuctionDTO[]> => {
+const findAuctionByUserId = async (userId: string, auctionFilter?: AuctionFilter): Promise<AuctionDTO[]> => {
+  const statusFilter = auctionFilter?.statusIds?.length ? { in: auctionFilter.statusIds } : undefined
+
   const result = await prisma.auction.findMany({
     where: {
       userId,
+      statusId: statusFilter,
     },
     include: {
       status: true,

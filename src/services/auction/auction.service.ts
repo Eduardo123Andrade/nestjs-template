@@ -1,5 +1,5 @@
 import { BadRequestException, NotFoundException, UnauthorizedException } from '@/exceptions'
-import { AuctionDTO, CreateAuctionDTO, UpdateAuctionDTO } from '@/interfaces'
+import { AuctionDTO, AuctionFilter, CreateAuctionDTO, UpdateAuctionDTO } from '@/interfaces'
 import { AuctionRepository } from '@/repository'
 import { AuctionStatus, isDateBiggerThanOrEquals, isDateOlderThanToday } from '@/utils'
 
@@ -97,8 +97,8 @@ const publish = async (auctionId: string, userId: string): Promise<AuctionDTO> =
   return result
 }
 
-const findAuctionByUserId = async (userId: string): Promise<AuctionDTO[]> => {
-  const result = await AuctionRepository.findAuctionByUserId(userId)
+const findAuctionByUserId = async (userId: string, auctionFilter?: AuctionFilter): Promise<AuctionDTO[]> => {
+  const result = await AuctionRepository.findAuctionByUserId(userId, auctionFilter)
 
   const data = result.map((item) => {
     return {

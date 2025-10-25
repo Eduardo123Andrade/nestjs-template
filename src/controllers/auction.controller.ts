@@ -1,6 +1,6 @@
 import { AuctionDTO } from '@/interfaces'
 import { AuctionItemService, AuctionService } from '@/services'
-import { formatMultipartIntoData, HttpStatusCode } from '@/utils'
+import { auctionFilterTransform, formatMultipartIntoData, HttpStatusCode } from '@/utils'
 import {
   validateAddAuctionItemSchemaBody,
   validateChanceAuctionStatusSchemaBody,
@@ -66,10 +66,9 @@ const publish = async (request: FastifyRequest, reply: FastifyReply) => {
 const findAuctionByUserId = async (request: FastifyRequest, reply: FastifyReply) => {
   const { sub: userId } = request.user
 
-  const filters = request.query ?? []
-  console.log(filters)
+  const filters = auctionFilterTransform(request.query)
 
-  const result = await AuctionService.findAuctionByUserId(userId)
+  const result = await AuctionService.findAuctionByUserId(userId, filters)
 
   const cleanData = AuctionView.findAuctionByUserIdView(result)
 
