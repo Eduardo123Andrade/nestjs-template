@@ -31,6 +31,8 @@ const create = async (auctionItem: CreateAuctionItem, userId: string, files?: Mu
 
   const result = await AuctionItemRepository.create(auctionItem, position, imagePaths)
 
+  await AuctionRepository.setStatusAsCreated(auction.id)
+
   return result
 }
 

@@ -16,10 +16,10 @@ const create = async (auctionItem: CreateAuctionItem, position: number, imagePat
     data: {
       ...data,
       images: {
-        create: imagePaths.map(path => ({
+        create: imagePaths.map((path) => ({
           url: path,
-        }))
-      }
+        })),
+      },
     },
     include: {
       category: {
