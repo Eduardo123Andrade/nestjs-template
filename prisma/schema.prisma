@@ -80,7 +80,7 @@ model Auction {
 
   status AuctionStatus @relation(fields: [statusId], references: [id])
   user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  Item   Item[]
+  items  Item[]
 
   @@map("auctions")
 }
