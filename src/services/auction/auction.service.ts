@@ -131,6 +131,24 @@ const deleteAuction = async (auctionId: string, userId: string) => {
   return await AuctionRepository.deleteAuction(auctionId)
 }
 
+const setStatusAsCreated = async (auctionId: string, userId: string) => {
+  const auction = await getAuctionOrThrowException(
+    { auctionId, userId },
+    {
+      statusMessage: "Auction can't be set as 'CREATED', cause the status is different to 'CREATING_AUCTION'",
+      wrongUserMessage: 'User not allowed to edit this auction',
+    },
+  )
+
+  if (auction.status.description === AuctionStatus.CREATED) {
+    throw new BadRequestException("Auction status already be 'CREATED'")
+  }
+
+  const result = await AuctionRepository.setStatusAsCreated(auctionId)
+
+  return result
+}
+
 export const AuctionService = {
   create,
   edit,
@@ -140,4 +158,5 @@ export const AuctionService = {
   findAuctionByUserId,
   getItemByAuctionId,
   deleteAuction,
+  setStatusAsCreated,
 }

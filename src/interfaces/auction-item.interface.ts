@@ -41,6 +41,10 @@ export interface UnActiveAuctionItem {
   auctionItemId: string
 }
 
+export interface SetAuctionStatusAsCreated {
+  auctionId: string
+}
+
 export interface UpdateAuctionItem extends CreateAuctionItem {
   id: string
 }

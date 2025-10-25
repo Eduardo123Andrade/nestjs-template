@@ -220,6 +220,19 @@ const deleteAuction = async (auctionId: string): Promise<boolean> => {
   return !!result
 }
 
+const setStatusAsCreated = async (auctionId: string): Promise<boolean> => {
+  const status = await AuctionStatusRepository.getStatusByDescription(AuctionStatus.CREATED)
+
+  const result = await prisma.auction.update({
+    where: { id: auctionId },
+    data: {
+      statusId: status.id,
+    },
+  })
+
+  return !!status
+}
+
 export const AuctionRepository = {
   cancelAuction,
   create,
@@ -229,4 +242,5 @@ export const AuctionRepository = {
   findAuctionByUserId,
   getAuctionByItemId,
   deleteAuction,
+  setStatusAsCreated,
 }

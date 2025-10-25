@@ -6,6 +6,7 @@ import {
   validateChanceAuctionStatusSchemaBody,
   validateCreateAuctionSchemaBody,
   validateEditAuctionSchemaBody,
+  validateSetStatusAsCreatedAuctionSchemaBody,
   validateUnActiveAuctionSchemaBody,
   validateUpdateAuctionItemOrderSchemaBody,
   validateUpdateAuctionItemSchemaBody,
@@ -168,6 +169,18 @@ const deleteAuction = async (request: FastifyRequest, reply: FastifyReply) => {
   })
 }
 
+const setStatusAsCreated = async (request: FastifyRequest, reply: FastifyReply) => {
+  const { sub: userId } = request.user
+  const { auctionId } = validateSetStatusAsCreatedAuctionSchemaBody(request.body)
+
+  const updated = await AuctionService.setStatusAsCreated(auctionId, userId)
+
+  return reply.status(HttpStatusCode.OK).send({
+    message: 'Auction deleted',
+    data: { updated },
+  })
+}
+
 export const AuctionController = {
   create,
   cancel,
@@ -181,4 +194,5 @@ export const AuctionController = {
   getAuctionById,
   getItemsByAuctionId,
   deleteAuction,
+  setStatusAsCreated,
 }
