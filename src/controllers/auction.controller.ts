@@ -83,7 +83,8 @@ const addAuctionItem = async (request: FastifyRequest, reply: FastifyReply) => {
   const { formData, images } = formatMultipartIntoData(request.body)
 
   const validatedData = validateAddAuctionItemSchemaBody({ ...formData, images })
-  const result = await AuctionItemService.create(validatedData, userId, images)
+
+  const result = await AuctionItemService.create(validatedData, userId)
   const cleanData = AuctionItemView.addAuctionItem(result, validatedData.auctionId)
 
   return reply.status(HttpStatusCode.CREATED).send({
@@ -104,7 +105,9 @@ const unActiveItem = async (request: FastifyRequest, reply: FastifyReply) => {
 }
 
 const updateItem = async (request: FastifyRequest, reply: FastifyReply) => {
-  const data = validateUpdateAuctionItemSchemaBody(request.body)
+  const { formData, images } = formatMultipartIntoData(request.body)
+
+  const data = validateUpdateAuctionItemSchemaBody({ ...formData, images })
   const { sub: userId } = request.user
 
   const result = await AuctionItemService.update(data, userId)

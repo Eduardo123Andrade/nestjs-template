@@ -47,6 +47,7 @@ export interface SetAuctionStatusAsCreated {
 
 export interface UpdateAuctionItem extends CreateAuctionItem {
   id: string
+  imagesToDelete: string[]
 }
 
 export interface UpdateItemsOrder {
