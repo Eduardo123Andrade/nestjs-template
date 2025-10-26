@@ -4,7 +4,6 @@ import { AuctionStatus } from '@/utils'
 import { AuctionStatusRepository } from './auction-status.repository'
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 import { NotFoundException } from '@/exceptions'
-import { access } from 'fs'
 
 const create = async (createData: CreateAuctionDTO, userId: string): Promise<AuctionDTO> => {
   const status = await AuctionStatusRepository.getStatusByDescription(AuctionStatus.CREATING)
@@ -45,7 +44,11 @@ const findAuctionById = async (auctionId: string, includeUser = false): Promise<
             },
           },
           subcategory: true,
-          images: true,
+          images: {
+            where: {
+              isActive: true,
+            },
+          },
         },
       },
       user: includeUser,
@@ -235,7 +238,7 @@ const setStatusAsCreated = async (auctionId: string): Promise<boolean> => {
     },
   })
 
-  return !!status
+  return !!result
 }
 
 export const AuctionRepository = {
