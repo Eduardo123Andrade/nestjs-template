@@ -1,8 +1,3 @@
-import { emailService } from './email.service'
-import fs from 'fs'
-import { pipeline } from 'node:stream/promises'
-import { resolve } from 'node:path'
-import prisma from '@/lib/prisma'
 import { MultipartFile } from '@fastify/multipart'
 
 const saveImageFiles = async (files: MultipartFile[]): Promise<string[]> => {
