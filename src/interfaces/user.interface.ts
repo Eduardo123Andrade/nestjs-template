@@ -28,7 +28,9 @@ export interface ResendActivationTokenLoginDto extends Pick<UserDto, 'email'> {}
 
 export interface VerifyExistsUserByEmailDto extends Pick<UserDto, 'email'> {}
 
-export interface RecoverPasswordDto extends Pick<UserDto, 'email' | 'password'> {
+export interface RecoverPasswordDto {
+  userId: string
   token: string
+  password: string
   confirmPassword: string
 }

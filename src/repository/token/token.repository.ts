@@ -48,7 +48,7 @@ const validateRecoverPasswordToken = async (token: string, userId: string): Prom
   const tokenCreationTime = tokenResponse.createdAt
   const diffInMinutes = (currentTime.getTime() - tokenCreationTime.getTime()) / (1000 * 60)
   if (diffInMinutes > 15) {
-    throw new BadRequestException('Exired token')
+    throw new BadRequestException('Expired token')
   }
 
   await prisma.recoverPasswordToken.updateMany({

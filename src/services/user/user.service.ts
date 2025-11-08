@@ -57,11 +57,11 @@ const login = async (email: string, password: string): Promise<UserDto> => {
 }
 
 const updatePassword = async (data: RecoverPasswordDto) => {
-  const { email, password, confirmPassword } = data
+  const { userId, password, confirmPassword } = data
 
   if (password !== confirmPassword) throw new BadRequestException('As senhas não coincidem')
 
-  const user = await UserRepository.findByEmail(email)
+  const user = await UserRepository.findById(userId)
 
   const encodedPassword = await encoder.codify(password)
   const updatedUser = await UserRepository.updatePassword(user.id, encodedPassword)

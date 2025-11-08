@@ -54,6 +54,7 @@ const verifyExistsUserByEmail = async (email: string): Promise<boolean> => {
   await sendRecoverPasswordEmail({
     token,
     userEmail: user.email,
+    userId: user.id,
     userName: user.name,
   })
 
@@ -61,7 +62,7 @@ const verifyExistsUserByEmail = async (email: string): Promise<boolean> => {
 }
 
 const recoverPassword = async (data: RecoverPasswordDto) => {
-  const user = await UserRepository.findByEmail(data.email)
+  const user = await UserRepository.findById(data.userId)
 
   await TokenService.validateRecoverPasswordToken(data.token, user.id)
 
