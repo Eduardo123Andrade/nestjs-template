@@ -1,5 +1,5 @@
 import { BadRequestException, NotFoundException, UnauthorizedException } from '@/exceptions'
-import { AuctionDTO, CreateAuctionDTO, UpdateAuctionDTO } from '@/interfaces'
+import { AuctionDTO, AuctionFilter, CreateAuctionDTO, UpdateAuctionDTO } from '@/interfaces'
 import { AuctionRepository } from '@/repository'
 import { AuctionStatus, isDateBiggerThanOrEquals, isDateOlderThanToday } from '@/utils'
 
@@ -44,7 +44,7 @@ const getAuctionOrThrowException = async ({ auctionId, userId }: IDs, { wrongUse
 }
 
 const validateStatusToEdit = (auction: AuctionDTO, message = 'Invalid status to edit') => {
-  const canEdit = auction.status?.description === AuctionStatus.CREATED
+  const canEdit = auction.status?.description === AuctionStatus.CREATED || auction.status.description === AuctionStatus.CREATING
 
   if (!canEdit) throw new UnauthorizedException(message)
 
@@ -52,13 +52,14 @@ const validateStatusToEdit = (auction: AuctionDTO, message = 'Invalid status to 
 }
 
 const cancelAuction = async (auctionId: string, userId: string) => {
-  await getAuctionOrThrowException(
+  const auction = await getAuctionOrThrowException(
     { auctionId, userId },
     {
       statusMessage: "Auction can't be canceled, cause the status is different to 'CREATED'",
       wrongUserMessage: 'User not allowed to cancel this auction',
     },
   )
+
   const result = await AuctionRepository.cancelAuction(auctionId)
 
   return result
@@ -96,8 +97,8 @@ const publish = async (auctionId: string, userId: string): Promise<AuctionDTO> =
   return result
 }
 
-const findAuctionByUserId = async (userId: string): Promise<AuctionDTO[]> => {
-  const result = await AuctionRepository.findAuctionByUserId(userId)
+const findAuctionByUserId = async (userId: string, auctionFilter?: AuctionFilter): Promise<AuctionDTO[]> => {
+  const result = await AuctionRepository.findAuctionByUserId(userId, auctionFilter)
 
   const data = result.map((item) => {
     return {
@@ -118,6 +119,36 @@ const getItemByAuctionId = async (auctionId: string, userId: string) => {
   return items
 }
 
+const deleteAuction = async (auctionId: string, userId: string) => {
+  await getAuctionOrThrowException(
+    { auctionId, userId },
+    {
+      statusMessage: "Auction can't be deleted, cause the status is different to 'CREATING_AUCTION'",
+      wrongUserMessage: 'User not allowed to edit this auction',
+    },
+  )
+
+  return await AuctionRepository.deleteAuction(auctionId)
+}
+
+const setStatusAsCreated = async (auctionId: string, userId: string) => {
+  const auction = await getAuctionOrThrowException(
+    { auctionId, userId },
+    {
+      statusMessage: "Auction can't be set as 'CREATED', cause the status is different to 'CREATING_AUCTION'",
+      wrongUserMessage: 'User not allowed to edit this auction',
+    },
+  )
+
+  if (auction.status.description === AuctionStatus.CREATED) {
+    throw new BadRequestException("Auction status already be 'CREATED'")
+  }
+
+  const result = await AuctionRepository.setStatusAsCreated(auctionId)
+
+  return result
+}
+
 export const AuctionService = {
   create,
   edit,
@@ -126,4 +157,6 @@ export const AuctionService = {
   publish,
   findAuctionByUserId,
   getItemByAuctionId,
+  deleteAuction,
+  setStatusAsCreated,
 }

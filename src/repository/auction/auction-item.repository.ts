@@ -16,10 +16,10 @@ const create = async (auctionItem: CreateAuctionItem, position: number, imagePat
     data: {
       ...data,
       images: {
-        create: imagePaths.map(path => ({
+        create: imagePaths.map((path) => ({
           url: path,
-        }))
-      }
+        })),
+      },
     },
     include: {
       category: {
@@ -92,16 +92,41 @@ const unActive = async (itemId: string) => {
   }
 }
 
-const update = async (data: UpdateAuctionItem): Promise<AuctionItemDTO> => {
+const update = async (data: UpdateAuctionItem, imagesPath: string[] = []): Promise<AuctionItemDTO> => {
   try {
-    const { id, auctionId: _auctionId, ...rest } = data
+    const idsToInactive = data.imagesToDelete?.length ? { in: data.imagesToDelete } : undefined
+
     const result = await prisma.item.update({
-      where: { id },
+      where: { id: data.id },
       data: {
-        ...rest,
+        name: data.name,
+        categoryId: data.categoryId,
+        subcategoryId: data.subcategoryId,
+        description: data.description,
+        initialValue: data.initialValue,
         updatedAt: new Date(),
+
+        images: {
+          updateMany: {
+            where: {
+              id: idsToInactive,
+            },
+            data: { isActive: false },
+          },
+          createMany: {
+            data: imagesPath.map((path) => ({
+              url: path,
+              active: true,
+            })),
+          },
+        },
       },
       include: {
+        images: {
+          where: {
+            isActive: true,
+          },
+        },
         category: {
           include: {
             subcategories: true,

@@ -26,3 +26,7 @@ export interface AuctionResponse extends Pick<AuctionDTO, 'id' | 'title' | 'desc
   status: AuctionStatus
   items: AuctionItemResponse[]
 }
+
+export interface AuctionFilter {
+  statusIds: string[]
+}

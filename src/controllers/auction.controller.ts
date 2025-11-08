@@ -1,11 +1,12 @@
 import { AuctionDTO } from '@/interfaces'
 import { AuctionItemService, AuctionService } from '@/services'
-import { formatMultipartIntoData, HttpStatusCode } from '@/utils'
+import { auctionFilterTransform, formatMultipartIntoData, HttpStatusCode } from '@/utils'
 import {
   validateAddAuctionItemSchemaBody,
   validateChanceAuctionStatusSchemaBody,
   validateCreateAuctionSchemaBody,
   validateEditAuctionSchemaBody,
+  validateSetStatusAsCreatedAuctionSchemaBody,
   validateUnActiveAuctionSchemaBody,
   validateUpdateAuctionItemOrderSchemaBody,
   validateUpdateAuctionItemSchemaBody,
@@ -65,7 +66,9 @@ const publish = async (request: FastifyRequest, reply: FastifyReply) => {
 const findAuctionByUserId = async (request: FastifyRequest, reply: FastifyReply) => {
   const { sub: userId } = request.user
 
-  const result = await AuctionService.findAuctionByUserId(userId)
+  const filters = auctionFilterTransform(request.query)
+
+  const result = await AuctionService.findAuctionByUserId(userId, filters)
 
   const cleanData = AuctionView.findAuctionByUserIdView(result)
 
@@ -80,7 +83,8 @@ const addAuctionItem = async (request: FastifyRequest, reply: FastifyReply) => {
   const { formData, images } = formatMultipartIntoData(request.body)
 
   const validatedData = validateAddAuctionItemSchemaBody({ ...formData, images })
-  const result = await AuctionItemService.create(validatedData, userId, images)
+
+  const result = await AuctionItemService.create(validatedData, userId)
   const cleanData = AuctionItemView.addAuctionItem(result, validatedData.auctionId)
 
   return reply.status(HttpStatusCode.CREATED).send({
@@ -101,7 +105,9 @@ const unActiveItem = async (request: FastifyRequest, reply: FastifyReply) => {
 }
 
 const updateItem = async (request: FastifyRequest, reply: FastifyReply) => {
-  const data = validateUpdateAuctionItemSchemaBody(request.body)
+  const { formData, images } = formatMultipartIntoData(request.body)
+
+  const data = validateUpdateAuctionItemSchemaBody({ ...formData, images })
   const { sub: userId } = request.user
 
   const result = await AuctionItemService.update(data, userId)
@@ -156,6 +162,30 @@ const getItemsByAuctionId = async (request: FastifyRequest, reply: FastifyReply)
   })
 }
 
+const deleteAuction = async (request: FastifyRequest, reply: FastifyReply) => {
+  const { sub: userId } = request.user
+  const { auctionId } = request.params as { auctionId: string }
+
+  const deleted = await AuctionService.deleteAuction(auctionId, userId)
+
+  return reply.status(HttpStatusCode.OK).send({
+    message: 'Auction deleted',
+    data: { deleted },
+  })
+}
+
+const setStatusAsCreated = async (request: FastifyRequest, reply: FastifyReply) => {
+  const { sub: userId } = request.user
+  const { auctionId } = validateSetStatusAsCreatedAuctionSchemaBody(request.body)
+
+  const updated = await AuctionService.setStatusAsCreated(auctionId, userId)
+
+  return reply.status(HttpStatusCode.OK).send({
+    message: 'Auction deleted',
+    data: { updated },
+  })
+}
+
 export const AuctionController = {
   create,
   cancel,
@@ -168,4 +198,6 @@ export const AuctionController = {
   updateItemOrder,
   getAuctionById,
   getItemsByAuctionId,
+  deleteAuction,
+  setStatusAsCreated,
 }

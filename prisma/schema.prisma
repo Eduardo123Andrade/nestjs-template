@@ -113,7 +113,7 @@ model Item {
   images      Image[]
   category    Category    @relation(fields: [categoryId], references: [id])
   subcategory Subcategory @relation(fields: [subcategoryId], references: [id])
-  auction     Auction     @relation(fields: [auctionId], references: [id])
+  auction     Auction     @relation(fields: [auctionId], references: [id], onDelete: Cascade)
 
   @@map("item")
 }
@@ -149,14 +149,14 @@ model Subcategory {
 }
 
 model Image {
-  id     String @id @default(uuid())
-  itemId String @map("item_id")
-
+  id        String   @id @default(uuid())
+  itemId    String   @map("item_id")
   url       String   @map("url")
+  isActive  Boolean  @default(true) @map("is_active")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  item Item @relation(fields: [itemId], references: [id])
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
 
   @@map("image")
 }

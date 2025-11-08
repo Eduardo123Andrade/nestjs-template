@@ -2,7 +2,6 @@ import { BadRequestException, NotFoundException, UnauthorizedException } from '@
 import { AuctionDTO, CreateAuctionItem, UpdateAuctionItem, UpdateItemsOrder } from '@/interfaces'
 import { AuctionItemRepository, AuctionRepository, CategoryRepository } from '@/repository'
 import { ImageUploadService } from '../image-upload.service'
-import { MultipartFile } from '@fastify/multipart'
 
 const getAuctionAndValidateUser = async (auctionId: string, userId: string) => {
   const auction = await AuctionRepository.findAuctionById(auctionId, true)
@@ -14,7 +13,7 @@ const getAuctionAndValidateUser = async (auctionId: string, userId: string) => {
   return auction
 }
 
-const create = async (auctionItem: CreateAuctionItem, userId: string, files?: MultipartFile[]) => {
+const create = async (auctionItem: CreateAuctionItem, userId: string) => {
   const auction = await getAuctionAndValidateUser(auctionItem.auctionId, userId)
 
   const category = await CategoryRepository.getCategoryById(auctionItem.categoryId)
@@ -30,6 +29,8 @@ const create = async (auctionItem: CreateAuctionItem, userId: string, files?: Mu
   imagePaths = await ImageUploadService.saveImageFiles(auctionItem.images)
 
   const result = await AuctionItemRepository.create(auctionItem, position, imagePaths)
+
+  await AuctionRepository.setStatusAsCreated(auction.id)
 
   return result
 }
@@ -57,7 +58,9 @@ const update = async (data: UpdateAuctionItem, userId: string) => {
     throw new BadRequestException('This item is inactive')
   }
 
-  const result = await AuctionItemRepository.update(data)
+  const imagePaths = await ImageUploadService.saveImageFiles(data.images)
+
+  const result = await AuctionItemRepository.update(data, imagePaths)
 
   return result
 }

@@ -4,4 +4,5 @@ export const AuctionStatus = {
   PUBLISHED: 'PUBLISHED',
   CANCELLED: 'CANCELLED',
   CREATED: 'CREATED',
+  CREATING: 'CREATING',
 } as const
