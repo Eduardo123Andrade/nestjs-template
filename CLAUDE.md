@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Template_example Backend** is a NestJS application implementing Clean Architecture principles. The codebase follows a layered architecture with clear separation between domain, application, infrastructure, and presentation layers.
+**Auction Backend** is a NestJS application implementing Clean Architecture principles. The codebase follows a layered architecture with clear separation between domain, application, infrastructure, and presentation layers.
 
 ### Tech Stack
 - **Framework**: NestJS (Node.js >= 22.x)
@@ -98,7 +98,7 @@ For detailed information about specific topics, see:
 ## Project Structure
 
 ```
-template_example-backend/
+auction-backend/
 ├── src/
 │   ├── auth/              # Authentication module
 │   ├── notification/      # Notification module

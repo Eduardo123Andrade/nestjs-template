@@ -2,7 +2,7 @@ import { SendEmailPayload } from 'src/notification/domain/types'
 import { IncompleteEmailDataError } from 'src/notification/errors'
 import { MailService } from '../../mail.service'
 
-const MOCK_SENDER_EMAIL = 'noreply@template_example.com'
+const MOCK_SENDER_EMAIL = 'noreply@auction.com'
 
 const mockConfigService = {
   emailFrom: MOCK_SENDER_EMAIL,

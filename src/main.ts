@@ -8,8 +8,8 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule)
 
   const config = new DocumentBuilder()
-    .setTitle('Template_example api doc')
-    .setDescription('The template_example api descriptions')
+    .setTitle('Auction API Documentation')
+    .setDescription('The auction API descriptions')
     .setVersion('1.0')
     .build()
 
