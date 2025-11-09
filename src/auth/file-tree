@@ -1,0 +1,33 @@
+<ROOT_DO_PROJETO>/
+├── **src/**
+│   ├── **auth/** <-- Contexto Delimitado: Autenticação
+│   │   ├── **application/**
+│   │   │   └── **use-cases/**
+│   │   │       └── sign-up.use-case.ts  <-- CRIA VOs (validação) e CHAMA User.create()
+│   │   │
+│   │   ├── **domain/** <-- CAMADA PROTEGIDA (Tudo deve ser VO ou Entidade)
+│   │   │   ├── **entities/**
+│   │   │   │   └── user.entity.ts          <-- ENTIDADE RICA (Propriedades são VOs)
+│   │   │   ├── **value-objects/**
+│   │   │   │   ├── email.vo.ts             <-- Lógica de Invariantes de Email
+│   │   │   │   └── password.vo.ts          <-- Lógica de Invariantes de Hash
+│   │   │   ├── **interfaces/**
+│   │   │   │   ├── user-repository.interface.ts  <-- Contrato de Persistência
+│   │   │   │   └── hash-service.interface.ts     <-- Contrato de Hash
+│   │   │   └── **types/**
+│   │   │       ├── **user-creation.payload.type.ts** <-- Payload para User.create (Contém VOs)
+│   │   │       └── user-status.enum.ts
+│   │   │
+│   │   ├── **infrastructure/** <-- Infraestrutura que implementa os Contratos
+│   │   │   └── **repositories/**
+│   │   │       └── prisma-user.repository.ts  <-- Contém o Mapeamento Entity ↔ Prisma Model
+│   │   └── **auth.module.ts**
+│   │
+│   ├── **email/** /* ... Módulo de Serviço de E-mail (Consumidor) ... */
+│   │
+│   └── **shared/** <-- NÚCLEO COMPARTILHADO
+│       └── **contracts/**
+│           └── **user-created.event.ts** <-- Contrato de Dados do Evento
+│       └── **prisma/** /* ... PrismaService ... */
+│       └── **errors/** /* ... DomainError ... */
+│
