@@ -65,4 +65,14 @@ describe('CreateUserDto Validation Tests (Presentation Layer)', () => {
       errors.some((e) => e.property === 'phone' && e.constraints?.isPhoneNumber)
     ).toBe(true)
   })
+
+  it('should fail validation if CPF is not valid (IsCPF)', async () => {
+    const invalidInput = { ...VALID_INPUT, cpf: '11111111111' } // CPF inválido (todos dígitos iguais)
+    const errors = await validate(plainToInstance(CreateUserDto, invalidInput))
+
+    expect(errors.length).toBeGreaterThan(0)
+    expect(
+      errors.some((e) => e.property === 'cpf' && e.constraints?.isCPF)
+    ).toBe(true)
+  })
 })

@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer'
 import { IsEmail, IsPhoneNumber, IsString, Matches } from 'class-validator'
-import { IsOlder } from '../validators'
+import { IsOlder, IsCPF } from '../validators'
 import { ApiProperty } from '@nestjs/swagger'
 
 const STRONG_PASSWORD_REGEX =
@@ -16,6 +16,7 @@ export class CreateUserDto {
   public name: string
 
   @IsString()
+  @IsCPF()
   @ApiProperty({
     description: 'CPF (Brazilian tax ID) of the user',
     example: '11144477735',
