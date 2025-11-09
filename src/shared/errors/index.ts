@@ -1,6 +1,7 @@
 export { ConflictEntity } from './conflict-entity.error'
 export { DomainError } from './domain.error'
 export { EntityNotFound } from './entity-not-found.error'
+export { InvalidCpfError } from './invalid-cpf.error'
 export { InvalidEmailFormatError } from './invalid-email.error'
 export { InvalidFormat } from './invalid-format.error'
 export { InvalidPasswordError } from './invalid-password.error'

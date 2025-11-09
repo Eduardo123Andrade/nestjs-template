@@ -7,7 +7,7 @@ import {
   STATUS_LOOKUP_TOKEN,
 } from '../domain/interfaces'
 import { IAuthRepository } from '../domain/interfaces/auth-repository.interface'
-import { EmailVo, PasswordVo } from '../domain/value-objects'
+import { CpfVo, EmailVo, PasswordVo } from '../domain/value-objects'
 import { UserStatusEnum } from '../utilities'
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 
@@ -41,7 +41,7 @@ export class PrismaUserRepository implements IAuthRepository {
       phone: user.phone,
       password: PasswordVo.fromHash(user.password),
       status: user.status.description as UserStatusEnum,
-      cpf: user.cpf,
+      cpf: CpfVo.fromPersistence(user.cpf),
     })
 
     return foundedUser
@@ -111,7 +111,7 @@ export class PrismaUserRepository implements IAuthRepository {
       phone: user.phone,
       password: PasswordVo.fromHash(user.password),
       status: user.status.description as UserStatusEnum,
-      cpf: user.cpf,
+      cpf: CpfVo.fromPersistence(user.cpf),
     })
 
     return foundedUser

@@ -2,7 +2,7 @@ import { UserPersistenceData } from 'src/auth/infrastructure/types'
 import { CreateUserPayload } from 'src/auth/types'
 import { UserStatusEnum } from 'src/auth/utilities'
 import { generateUUID } from 'src/shared/utilities'
-import { EmailVo, PasswordVo } from '../value-objects'
+import { CpfVo, EmailVo, PasswordVo } from '../value-objects'
 import { IHashPassword } from '../interfaces'
 import { UserIsNotActive } from 'src/auth/errors'
 
@@ -11,7 +11,7 @@ export class User {
   private readonly _email: EmailVo
   private readonly _password: PasswordVo
   private readonly _name: string
-  private readonly _cpf: string
+  private readonly _cpf: CpfVo
   private readonly _phone: string
   private readonly _birthday: Date
   private _status: UserStatusEnum
@@ -21,7 +21,7 @@ export class User {
     email: EmailVo,
     password: PasswordVo,
     name: string,
-    cpf: string,
+    cpf: CpfVo,
     phone: string,
     birthday: Date,
     status: UserStatusEnum
@@ -70,7 +70,7 @@ export class User {
       password: this._password.value,
       status: this._status,
       name: this._name,
-      cpf: this._cpf,
+      cpf: this._cpf.value,
       phone: this._phone,
       birthday: this._birthday,
     }
@@ -108,7 +108,7 @@ export class User {
     return this._name
   }
 
-  get cpf() {
+  get cpf(): CpfVo {
     return this._cpf
   }
 

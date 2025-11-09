@@ -1,5 +1,5 @@
 import { User } from 'src/auth/domain/entities'
-import { EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
+import { CpfVo, EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
 import { CreateUserPayload } from 'src/auth/types'
 import { isValidUuidV7 } from 'src/shared/utilities'
 import { UserStatusEnum } from './../../../../utilities/enums/user-status.enum'
@@ -13,12 +13,13 @@ const hashPasswordServiceMock = {
 
 const emailVO = EmailVo.create('test@user.com')
 const passwordVO = PasswordVo.create('StrongP@ssw0rd!')
+const cpfVO = CpfVo.create('11144477735')
 
 const validPayload: CreateUserPayload = {
   email: emailVO,
   password: passwordVO,
   name: 'John',
-  cpf: '11144477735',
+  cpf: cpfVO,
   phone: '1234567890',
   birthday: new Date('1990-01-01'),
 }

@@ -7,7 +7,7 @@ import {
   type IAuthRepository,
   type IHashPassword,
 } from 'src/auth/domain/interfaces'
-import { EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
+import { CpfVo, EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
 import { CreateUserDto } from 'src/auth/presentation/dtos'
 import { EventName, UserCreatedEvent } from 'src/shared/contracts'
 import { UserAlreadyExists, UserNotFound } from 'src/shared/errors'
@@ -41,11 +41,15 @@ export class SignUpUseCase {
     const email = EmailVo.create(userDto.email)
     const passwordVo = PasswordVo.create(userDto.password)
     const hashedPasswordVo = await passwordVo.hash(this.hashService)
+    const cpf = CpfVo.create(userDto.cpf)
 
     const user = User.create({
-      ...userDto,
+      name: userDto.name,
+      phone: userDto.phone,
+      birthday: userDto.birthday,
       email,
       password: hashedPasswordVo,
+      cpf,
     })
 
     const token = ActiveUserToken.create(user.id)

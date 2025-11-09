@@ -1,5 +1,5 @@
 import { User } from 'src/auth/domain/entities'
-import { EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
+import { CpfVo, EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
 import { UserStatusEnum } from 'src/auth/utilities'
 
 const FAKE_HASH_PREFIX = 'TEST_HASH_'
@@ -17,7 +17,7 @@ export const createMockUserEntityFromDb = (status = UserStatusEnum.ACTIVE) => {
     email: emailVO,
     password: hashedPasswordVO,
     name: 'Mock',
-    cpf: '11144477735',
+    cpf: CpfVo.fromPersistence('11144477735'),
     phone: '1234567890',
     birthday: new Date('2000-01-01'),
     status,

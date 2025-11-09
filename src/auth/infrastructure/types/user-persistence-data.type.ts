@@ -1,4 +1,4 @@
-import { EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
+import { CpfVo, EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
 import { UserStatusEnum } from 'src/auth/utilities'
 
 export interface UserPersistenceData {
@@ -6,7 +6,7 @@ export interface UserPersistenceData {
   email: EmailVo
   password: PasswordVo
   name: string
-  cpf: string
+  cpf: CpfVo
   phone: string
   birthday: Date
   status: UserStatusEnum

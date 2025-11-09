@@ -1,5 +1,5 @@
 import { User } from 'src/auth/domain/entities'
-import { EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
+import { CpfVo, EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
 import { UserStatusEnum } from 'src/auth/utilities'
 import { PrismaService } from 'src/shared/prisma/prisma.service'
 
@@ -26,7 +26,7 @@ export const findUserByIdOnDb = async (
     phone: user.phone,
     password: PasswordVo.fromHash(user.password),
     status: user.status.description as UserStatusEnum,
-    cpf: user.cpf,
+    cpf: CpfVo.fromPersistence(user.cpf),
   })
 
   return foundedUser

@@ -1,5 +1,5 @@
 import { User } from 'src/auth/domain/entities'
-import { EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
+import { CpfVo, EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
 
 const FAKE_HASH_PREFIX = 'TEST_HASH_'
 const FAKE_HASH_SUFFIX =
@@ -16,7 +16,7 @@ export const createMockUserEntity = () => {
     email: emailVO,
     password: hashedPasswordVO,
     name: 'Mock',
-    cpf: '11144477735',
+    cpf: CpfVo.create('11144477735'),
     phone: '1234567890',
     birthday: new Date('2000-01-01'),
   })

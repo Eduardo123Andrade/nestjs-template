@@ -1,6 +1,6 @@
 import { User } from 'src/auth/domain/entities'
 import { IHashPassword } from 'src/auth/domain/interfaces'
-import { EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
+import { CpfVo, EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
 import { PrismaService } from 'src/shared/prisma/prisma.service'
 
 interface ExtraData {
@@ -22,7 +22,7 @@ export const createUserOnDb = async (
     email: emailVO,
     password: hashedPasswordVO,
     name: 'Mock',
-    cpf: '11144477735',
+    cpf: CpfVo.create('11144477735'),
     phone: '1234567890',
     birthday: new Date('2000-01-01'),
   })
@@ -44,7 +44,7 @@ export const createUserOnDb = async (
       password: user.password.value,
       birthdate: user.birthday,
       phone: user.phone,
-      cpf: user.cpf,
+      cpf: user.cpf.value,
       statusId: status.id,
     },
   })
