@@ -1,5 +1,0 @@
-export { validateCreateUserSchemaBody } from './create-user.validation'
-export { validateLoginUserSchemaBody } from './login.validation'
-export { validateRecoverPasswordSchemaBody } from './recover-password.validation'
-export { validateResendActivationTokenSchemaBody } from './resend-activation-token.validation'
-export { validateVerifyExistsUserByEmailSchemaSchemaBody } from './verify-exists-user-by-email.validation'

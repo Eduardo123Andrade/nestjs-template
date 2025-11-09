@@ -1,8 +1,0 @@
-export const AuctionStatus = {
-  ACTIVE: 'ACTIVE',
-  INACTIVE: 'INACTIVE',
-  PUBLISHED: 'PUBLISHED',
-  CANCELLED: 'CANCELLED',
-  CREATED: 'CREATED',
-  CREATING: 'CREATING',
-} as const

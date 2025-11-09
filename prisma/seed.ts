@@ -6,6 +6,7 @@ const prisma = new PrismaClient()
 
 async function main() {
   console.log('Seeding user_status table...')
+<<<<<<< Updated upstream
 
   // Create user statuses based on constants
   const userStatuses = Object.values(UserStatus)
@@ -27,6 +28,18 @@ async function main() {
 
   console.log('Seeding subcategory table...')
   await subcategorySeed(prisma)
+=======
+  await userStatusSeed(prisma)
+>>>>>>> Stashed changes
+
+  // console.log('Seeding auction_status table...')
+  // await auctionStatusSeed(prisma)
+
+  // console.log('Seeding category table...')
+  // await categorySeed(prisma)
+
+  // console.log('Seeding subcategory table...')
+  // await subcategorySeed(prisma)
 
   console.log('Seeding completed successfully!')
 }
