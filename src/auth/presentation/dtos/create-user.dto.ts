@@ -17,11 +17,11 @@ export class CreateUserDto {
 
   @IsString()
   @ApiProperty({
-    description: 'Surname of the user',
-    example: 'Doe',
+    description: 'CPF (Brazilian tax ID) of the user',
+    example: '11144477735',
     type: String,
   })
-  public surname: string
+  public cpf: string
 
   @IsEmail()
   @ApiProperty({

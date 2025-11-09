@@ -6,7 +6,7 @@ export interface UserPersistenceData {
   email: EmailVo
   password: PasswordVo
   name: string
-  surname: string
+  cpf: string
   phone: string
   birthday: Date
   status: UserStatusEnum

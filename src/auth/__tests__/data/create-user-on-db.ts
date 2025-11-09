@@ -22,7 +22,7 @@ export const createUserOnDb = async (
     email: emailVO,
     password: hashedPasswordVO,
     name: 'Mock',
-    surname: 'Test',
+    cpf: '11144477735',
     phone: '1234567890',
     birthday: new Date('2000-01-01'),
   })
@@ -44,8 +44,8 @@ export const createUserOnDb = async (
       password: user.password.value,
       birthday: user.birthday,
       phone: user.phone,
-      surname: user.surname,
-      userStatusId: status.id,
+      cpf: user.cpf,
+      statusId: status.id,
     },
   })
   return user

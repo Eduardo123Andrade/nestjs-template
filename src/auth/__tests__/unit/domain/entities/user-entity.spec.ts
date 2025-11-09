@@ -18,7 +18,7 @@ const validPayload: CreateUserPayload = {
   email: emailVO,
   password: passwordVO,
   name: 'John',
-  surname: 'Doe',
+  cpf: '11144477735',
   phone: '1234567890',
   birthday: new Date('1990-01-01'),
 }

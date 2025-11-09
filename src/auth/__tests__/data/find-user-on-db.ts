@@ -10,7 +10,7 @@ export const findUserByIdOnDb = async (
   const user = await prismaService.user.findFirst({
     where: { id: userId },
     include: {
-      userStatus: true,
+      status: true,
     },
   })
 
@@ -25,8 +25,8 @@ export const findUserByIdOnDb = async (
     name: user.name,
     phone: user.phone,
     password: PasswordVo.fromHash(user.password),
-    status: user.userStatus.description as UserStatusEnum,
-    surname: user.surname,
+    status: user.status.description as UserStatusEnum,
+    cpf: user.cpf,
   })
 
   return foundedUser

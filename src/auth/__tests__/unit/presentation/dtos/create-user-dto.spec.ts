@@ -9,7 +9,7 @@ const VALID_INPUT = {
   email: 'john.doe@valid.com',
   password: 'SecureP@ssw0rd123', // Passa no regex de complexidade
   name: 'John',
-  surname: 'Doe',
+  cpf: '11144477735',
   phone: '5511987654321', // Exemplo válido para BR
 }
 

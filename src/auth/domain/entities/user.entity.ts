@@ -11,7 +11,7 @@ export class User {
   private readonly _email: EmailVo
   private readonly _password: PasswordVo
   private readonly _name: string
-  private readonly _surname: string
+  private readonly _cpf: string
   private readonly _phone: string
   private readonly _birthday: Date
   private _status: UserStatusEnum
@@ -21,7 +21,7 @@ export class User {
     email: EmailVo,
     password: PasswordVo,
     name: string,
-    surname: string,
+    cpf: string,
     phone: string,
     birthday: Date,
     status: UserStatusEnum
@@ -30,7 +30,7 @@ export class User {
     this._email = email
     this._password = password
     this._name = name
-    this._surname = surname
+    this._cpf = cpf
     this._phone = phone
     this._birthday = birthday
     this._status = status
@@ -43,7 +43,7 @@ export class User {
       payload.email,
       payload.password,
       payload.name,
-      payload.surname,
+      payload.cpf,
       payload.phone,
       payload.birthday,
       UserStatusEnum.INACTIVE
@@ -56,7 +56,7 @@ export class User {
       payload.email,
       payload.password,
       payload.name,
-      payload.surname,
+      payload.cpf,
       payload.phone,
       payload.birthday,
       payload.status
@@ -70,7 +70,7 @@ export class User {
       password: this._password.value,
       status: this._status,
       name: this._name,
-      surname: this._surname,
+      cpf: this._cpf,
       phone: this._phone,
       birthday: this._birthday,
     }
@@ -108,8 +108,8 @@ export class User {
     return this._name
   }
 
-  get surname() {
-    return this._surname
+  get cpf() {
+    return this._cpf
   }
 
   get phone() {

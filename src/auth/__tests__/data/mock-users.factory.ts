@@ -16,7 +16,7 @@ export const createMockUserEntity = () => {
     email: emailVO,
     password: hashedPasswordVO,
     name: 'Mock',
-    surname: 'Test',
+    cpf: '11144477735',
     phone: '1234567890',
     birthday: new Date('2000-01-01'),
   })

@@ -25,7 +25,7 @@ export class PrismaUserRepository implements IAuthRepository {
         email,
       },
       include: {
-        userStatus: true,
+        status: true,
       },
     })
 
@@ -40,8 +40,8 @@ export class PrismaUserRepository implements IAuthRepository {
       name: user.name,
       phone: user.phone,
       password: PasswordVo.fromHash(user.password),
-      status: user.userStatus.description as UserStatusEnum,
-      surname: user.surname,
+      status: user.status.description as UserStatusEnum,
+      cpf: user.cpf,
     })
 
     return foundedUser
@@ -94,7 +94,7 @@ export class PrismaUserRepository implements IAuthRepository {
         id,
       },
       include: {
-        userStatus: true,
+        status: true,
       },
     })
 
@@ -109,8 +109,8 @@ export class PrismaUserRepository implements IAuthRepository {
       name: user.name,
       phone: user.phone,
       password: PasswordVo.fromHash(user.password),
-      status: user.userStatus.description as UserStatusEnum,
-      surname: user.surname,
+      status: user.status.description as UserStatusEnum,
+      cpf: user.cpf,
     })
 
     return foundedUser

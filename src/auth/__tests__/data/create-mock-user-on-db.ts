@@ -24,8 +24,8 @@ export const createMockUserOnDb = async (
       password: user.password.value,
       birthday: user.birthday,
       phone: user.phone,
-      surname: user.surname,
-      userStatusId: status.id,
+      cpf: user.cpf,
+      statusId: status.id,
     },
   })
   return user

@@ -29,7 +29,7 @@ const VALID_DTO_INPUT: CreateUserDto = {
   email: 'test@user.com',
   password: 'SecureP@ss123',
   name: 'Test',
-  surname: 'User',
+  cpf: '11144477735',
   phone: '999999999',
   birthday: new Date('2000-01-01'),
 }
