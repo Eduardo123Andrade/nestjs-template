@@ -12,9 +12,9 @@ describe('EventName Enum', () => {
       expect(EventName.RESEND_ACTIVATION_TOKEN).toBe('RESEND_ACTIVATION_TOKEN')
     })
 
-    it('should have UPDATE_PASSWORD_TOKEN event', () => {
-      expect(EventName.UPDATE_PASSWORD_TOKEN).toBeDefined()
-      expect(EventName.UPDATE_PASSWORD_TOKEN).toBe('UPDATE_PASSWORD_TOKEN')
+    it('should have RECOVER_PASSWORD_TOKEN event', () => {
+      expect(EventName.RECOVER_PASSWORD_TOKEN).toBeDefined()
+      expect(EventName.RECOVER_PASSWORD_TOKEN).toBe('RECOVER_PASSWORD_TOKEN')
     })
   })
 
@@ -29,7 +29,7 @@ describe('EventName Enum', () => {
 
       expect(eventNames).toContain('USER_CREATED')
       expect(eventNames).toContain('RESEND_ACTIVATION_TOKEN')
-      expect(eventNames).toContain('UPDATE_PASSWORD_TOKEN')
+      expect(eventNames).toContain('RECOVER_PASSWORD_TOKEN')
     })
 
     it('should have string values for all events', () => {
@@ -47,7 +47,7 @@ describe('EventName Enum', () => {
             return 'User has been created'
           case EventName.RESEND_ACTIVATION_TOKEN:
             return 'Resending activation token'
-          case EventName.UPDATE_PASSWORD_TOKEN:
+          case EventName.RECOVER_PASSWORD_TOKEN:
             return 'Updating password token'
           default:
             return 'Unknown event'
@@ -60,7 +60,7 @@ describe('EventName Enum', () => {
       expect(getEventDescription(EventName.RESEND_ACTIVATION_TOKEN)).toBe(
         'Resending activation token'
       )
-      expect(getEventDescription(EventName.UPDATE_PASSWORD_TOKEN)).toBe(
+      expect(getEventDescription(EventName.RECOVER_PASSWORD_TOKEN)).toBe(
         'Updating password token'
       )
     })
@@ -72,14 +72,14 @@ describe('EventName Enum', () => {
 
       expect(handleEvent(EventName.USER_CREATED)).toBe(true)
       expect(handleEvent(EventName.RESEND_ACTIVATION_TOKEN)).toBe(true)
-      expect(handleEvent(EventName.UPDATE_PASSWORD_TOKEN)).toBe(true)
+      expect(handleEvent(EventName.RECOVER_PASSWORD_TOKEN)).toBe(true)
     })
 
     it('should be usable in object keys', () => {
       const eventHandlers = {
         [EventName.USER_CREATED]: () => 'Handle user created',
         [EventName.RESEND_ACTIVATION_TOKEN]: () => 'Handle resend token',
-        [EventName.UPDATE_PASSWORD_TOKEN]: () => 'Handle update password',
+        [EventName.RECOVER_PASSWORD_TOKEN]: () => 'Handle update password',
       }
 
       expect(eventHandlers[EventName.USER_CREATED]()).toBe(
@@ -88,7 +88,7 @@ describe('EventName Enum', () => {
       expect(eventHandlers[EventName.RESEND_ACTIVATION_TOKEN]()).toBe(
         'Handle resend token'
       )
-      expect(eventHandlers[EventName.UPDATE_PASSWORD_TOKEN]()).toBe(
+      expect(eventHandlers[EventName.RECOVER_PASSWORD_TOKEN]()).toBe(
         'Handle update password'
       )
     })
@@ -109,7 +109,7 @@ describe('EventName Enum', () => {
 
       expect(values).toContain('USER_CREATED')
       expect(values).toContain('RESEND_ACTIVATION_TOKEN')
-      expect(values).toContain('UPDATE_PASSWORD_TOKEN')
+      expect(values).toContain('RECOVER_PASSWORD_TOKEN')
     })
 
     it('should be iterable over keys', () => {
@@ -117,7 +117,7 @@ describe('EventName Enum', () => {
 
       expect(keys).toContain('USER_CREATED')
       expect(keys).toContain('RESEND_ACTIVATION_TOKEN')
-      expect(keys).toContain('UPDATE_PASSWORD_TOKEN')
+      expect(keys).toContain('RECOVER_PASSWORD_TOKEN')
     })
 
     it('should allow filtering events', () => {
@@ -149,7 +149,7 @@ describe('EventName Enum', () => {
 
       expect(isValidEventName('USER_CREATED')).toBe(true)
       expect(isValidEventName('RESEND_ACTIVATION_TOKEN')).toBe(true)
-      expect(isValidEventName('UPDATE_PASSWORD_TOKEN')).toBe(true)
+      expect(isValidEventName('RECOVER_PASSWORD_TOKEN')).toBe(true)
       expect(isValidEventName('INVALID_EVENT')).toBe(false)
     })
 
@@ -180,13 +180,13 @@ describe('EventName Enum', () => {
       }
 
       const getPasswordEvents = (): EventName[] => {
-        return [EventName.UPDATE_PASSWORD_TOKEN]
+        return [EventName.RECOVER_PASSWORD_TOKEN]
       }
 
       expect(getUserEvents()).toHaveLength(2)
       expect(getUserEvents()).toContain(EventName.USER_CREATED)
       expect(getPasswordEvents()).toHaveLength(1)
-      expect(getPasswordEvents()).toContain(EventName.UPDATE_PASSWORD_TOKEN)
+      expect(getPasswordEvents()).toContain(EventName.RECOVER_PASSWORD_TOKEN)
     })
   })
 
@@ -202,8 +202,8 @@ describe('EventName Enum', () => {
       expect(processEvent(EventName.RESEND_ACTIVATION_TOKEN)).toBe(
         'Processing RESEND_ACTIVATION_TOKEN'
       )
-      expect(processEvent(EventName.UPDATE_PASSWORD_TOKEN)).toBe(
-        'Processing UPDATE_PASSWORD_TOKEN'
+      expect(processEvent(EventName.RECOVER_PASSWORD_TOKEN)).toBe(
+        'Processing RECOVER_PASSWORD_TOKEN'
       )
     })
 
@@ -213,7 +213,7 @@ describe('EventName Enum', () => {
       const handlers: EventHandlers = {
         [EventName.USER_CREATED]: () => {},
         [EventName.RESEND_ACTIVATION_TOKEN]: () => {},
-        [EventName.UPDATE_PASSWORD_TOKEN]: () => {},
+        [EventName.RECOVER_PASSWORD_TOKEN]: () => {},
       }
 
       expect(Object.keys(handlers)).toHaveLength(3)

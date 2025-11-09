@@ -1,12 +1,12 @@
 import { EventEmitter2 } from '@nestjs/event-emitter'
 import { Test, TestingModule } from '@nestjs/testing'
 import { createMockUserEntity } from 'src/auth/__tests__/data'
-import { RequestUpdatePasswordTokenUseCase } from 'src/auth/application/use-cases/request-update-password-token/request-update-password-token.use-case'
+import { RequestRecoverPasswordTokenUseCase } from 'src/auth/application/use-cases/request-recover-password-token/request-recover-password-token.use-case'
 import {
   AUTH_REPOSITORY_TOKEN,
-  UPDATE_PASSWORD_TOKEN_SERVICE,
+  RECOVER_PASSWORD_TOKEN_SERVICE,
 } from 'src/auth/domain/interfaces'
-import { EventName, UpdatePasswordTokenEvent } from 'src/shared/contracts'
+import { EventName, RecoverPasswordTokenEvent } from 'src/shared/contracts'
 import { InvalidEmailFormatError, UserNotFound } from 'src/shared/errors'
 
 const VALID_INPUT = {
@@ -20,7 +20,7 @@ const userRepositoryMock = {
   findUserByEmail: jest.fn().mockResolvedValue(userMock),
 }
 
-const updatePasswordTokenServiceMock = {
+const recoverPasswordTokenServiceMock = {
   create: jest.fn().mockResolvedValue({
     token: MOCKED_RESOLVED_TOKEN_VALUE,
   }),
@@ -29,17 +29,17 @@ const updatePasswordTokenServiceMock = {
 const eventEmitterMock = {
   emit: jest.fn(),
 }
-describe('RequestUpdatePasswordTokenUseCase', () => {
-  let requestUpdatePasswordTokenUseCase: RequestUpdatePasswordTokenUseCase
+describe('RequestRecoverPasswordTokenUseCase', () => {
+  let requestRecoverPasswordTokenUseCase: RequestRecoverPasswordTokenUseCase
 
   beforeEach(async () => {
     const moduleRef: TestingModule = await Test.createTestingModule({
       providers: [
-        RequestUpdatePasswordTokenUseCase,
+        RequestRecoverPasswordTokenUseCase,
         { provide: AUTH_REPOSITORY_TOKEN, useValue: userRepositoryMock },
         {
-          provide: UPDATE_PASSWORD_TOKEN_SERVICE,
-          useValue: updatePasswordTokenServiceMock,
+          provide: RECOVER_PASSWORD_TOKEN_SERVICE,
+          useValue: recoverPasswordTokenServiceMock,
         },
         {
           provide: EventEmitter2,
@@ -48,9 +48,9 @@ describe('RequestUpdatePasswordTokenUseCase', () => {
       ],
     }).compile()
 
-    requestUpdatePasswordTokenUseCase =
-      moduleRef.get<RequestUpdatePasswordTokenUseCase>(
-        RequestUpdatePasswordTokenUseCase
+    requestRecoverPasswordTokenUseCase =
+      moduleRef.get<RequestRecoverPasswordTokenUseCase>(
+        RequestRecoverPasswordTokenUseCase
       )
   })
 
@@ -59,16 +59,16 @@ describe('RequestUpdatePasswordTokenUseCase', () => {
   })
 
   it('should be defined', () => {
-    expect(requestUpdatePasswordTokenUseCase).toBeDefined()
+    expect(requestRecoverPasswordTokenUseCase).toBeDefined()
   })
 
   describe('execute', () => {
     it('should be defined', () => {
-      expect(requestUpdatePasswordTokenUseCase.execute).toBeDefined()
+      expect(requestRecoverPasswordTokenUseCase.execute).toBeDefined()
     })
 
-    it('should not throw error when call requestUpdatePasswordTokenUseCase.execute', async () => {
-      await requestUpdatePasswordTokenUseCase.execute(VALID_INPUT)
+    it('should not throw error when call requestRecoverPasswordTokenUseCase.execute', async () => {
+      await requestRecoverPasswordTokenUseCase.execute(VALID_INPUT)
 
       expect(userRepositoryMock.findUserByEmail).toHaveBeenCalled()
       expect(userRepositoryMock.findUserByEmail).toHaveBeenCalledWith(
@@ -76,17 +76,17 @@ describe('RequestUpdatePasswordTokenUseCase', () => {
       )
       expect(userRepositoryMock.findUserByEmail).toHaveBeenCalledTimes(1)
 
-      expect(updatePasswordTokenServiceMock.create).toHaveBeenCalled()
-      expect(updatePasswordTokenServiceMock.create).toHaveBeenCalledWith(
+      expect(recoverPasswordTokenServiceMock.create).toHaveBeenCalled()
+      expect(recoverPasswordTokenServiceMock.create).toHaveBeenCalledWith(
         userMock.id
       )
-      expect(updatePasswordTokenServiceMock.create).toHaveBeenCalledTimes(1)
+      expect(recoverPasswordTokenServiceMock.create).toHaveBeenCalledTimes(1)
 
       expect(eventEmitterMock.emit).toHaveBeenCalled()
       expect(eventEmitterMock.emit).toHaveBeenCalledTimes(1)
       expect(eventEmitterMock.emit).toHaveBeenCalledWith(
-        EventName.UPDATE_PASSWORD_TOKEN,
-        new UpdatePasswordTokenEvent(
+        EventName.RECOVER_PASSWORD_TOKEN,
+        new RecoverPasswordTokenEvent(
           userMock.email.value,
           userMock.name,
           MOCKED_RESOLVED_TOKEN_VALUE
@@ -98,11 +98,11 @@ describe('RequestUpdatePasswordTokenUseCase', () => {
       const invalidEmail = { email: 'invalid-email' }
 
       await expect(
-        requestUpdatePasswordTokenUseCase.execute(invalidEmail)
+        requestRecoverPasswordTokenUseCase.execute(invalidEmail)
       ).rejects.toThrow(InvalidEmailFormatError)
 
       expect(userRepositoryMock.findUserByEmail).not.toHaveBeenCalled()
-      expect(updatePasswordTokenServiceMock.create).not.toHaveBeenCalled()
+      expect(recoverPasswordTokenServiceMock.create).not.toHaveBeenCalled()
     })
 
     it('should throw error if user not found', async () => {
@@ -113,7 +113,7 @@ describe('RequestUpdatePasswordTokenUseCase', () => {
       )
 
       await expect(
-        requestUpdatePasswordTokenUseCase.execute(data)
+        requestRecoverPasswordTokenUseCase.execute(data)
       ).rejects.toThrow(UserNotFound)
 
       expect(userRepositoryMock.findUserByEmail).toHaveBeenCalled()
@@ -122,7 +122,7 @@ describe('RequestUpdatePasswordTokenUseCase', () => {
       )
       expect(userRepositoryMock.findUserByEmail).toHaveBeenCalledTimes(1)
 
-      expect(updatePasswordTokenServiceMock.create).not.toHaveBeenCalled()
+      expect(recoverPasswordTokenServiceMock.create).not.toHaveBeenCalled()
     })
   })
 })

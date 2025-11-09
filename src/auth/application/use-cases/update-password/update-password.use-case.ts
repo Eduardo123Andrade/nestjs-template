@@ -4,8 +4,8 @@ import {
   HASH_PASSWORD_TOKEN,
   type IHashPassword,
   type IAuthRepository,
-  UPDATE_PASSWORD_TOKEN_SERVICE,
-  type IUpdatePasswordTokenService,
+  RECOVER_PASSWORD_TOKEN_SERVICE,
+  type IRecoverPasswordTokenService,
 } from 'src/auth/domain/interfaces'
 import { EmailVo, PasswordVo } from 'src/auth/domain/value-objects'
 import { InvalidCredential, NoMatchPasswordError } from 'src/auth/errors'
@@ -19,8 +19,8 @@ export class UpdatePasswordUseCase {
     private readonly authUserRepository: IAuthRepository,
     @Inject(HASH_PASSWORD_TOKEN)
     private readonly hashPassword: IHashPassword,
-    @Inject(UPDATE_PASSWORD_TOKEN_SERVICE)
-    private readonly updatePasswordTokenService: IUpdatePasswordTokenService
+    @Inject(RECOVER_PASSWORD_TOKEN_SERVICE)
+    private readonly recoverPasswordTokenService: IRecoverPasswordTokenService
   ) {}
 
   async execute(updatePasswordDto: UpdatePasswordDTO): Promise<boolean> {
@@ -44,7 +44,7 @@ export class UpdatePasswordUseCase {
         throw err
       })
 
-    await this.updatePasswordTokenService.validateToken(
+    await this.recoverPasswordTokenService.validateToken(
       user.id,
       updatePasswordDto.token
     )

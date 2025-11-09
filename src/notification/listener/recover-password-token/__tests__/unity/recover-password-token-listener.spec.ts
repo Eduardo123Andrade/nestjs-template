@@ -1,8 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing'
 import { EMAIL_SERVICE_TOKEN } from 'src/notification/domain/interfaces'
 import { EmailComposerService } from 'src/notification/infrastructure/services'
-import { UpdatePasswordTokenEvent } from 'src/shared/contracts'
-import { PasswordUpdateTokenListener } from '../../password-update-token.listener'
+import { RecoverPasswordTokenEvent } from 'src/shared/contracts'
+import { RecoverPasswordTokenListener } from '../../recover-password-token.listener'
 
 const MOCK_ACTIVATION_EMAIL_RESOLVE_VALUE = {
   subject: 'Ative sua conta',
@@ -18,13 +18,13 @@ const emailServiceMock = {
   send: jest.fn(),
 }
 
-describe('PasswordUpdateTokenListener', () => {
-  let passwordUpdateTokenListener: PasswordUpdateTokenListener
+describe('RecoverPasswordTokenListener', () => {
+  let passwordUpdateTokenListener: RecoverPasswordTokenListener
 
   beforeEach(async () => {
     const moduleRef: TestingModule = await Test.createTestingModule({
       providers: [
-        PasswordUpdateTokenListener,
+        RecoverPasswordTokenListener,
         {
           provide: EmailComposerService,
           useValue: composerServiceMock,
@@ -36,32 +36,32 @@ describe('PasswordUpdateTokenListener', () => {
       ],
     }).compile()
 
-    passwordUpdateTokenListener = moduleRef.get<PasswordUpdateTokenListener>(
-      PasswordUpdateTokenListener
+    passwordUpdateTokenListener = moduleRef.get<RecoverPasswordTokenListener>(
+      RecoverPasswordTokenListener
     )
   })
 
   it('should be defined', () => {
-    expect(PasswordUpdateTokenListener).toBeDefined()
+    expect(RecoverPasswordTokenListener).toBeDefined()
   })
 
-  describe('handleUpdatePasswordTokenEvent', () => {
+  describe('handleRecoverPasswordTokenEvent', () => {
     it('should be defined', () => {
       expect(passwordUpdateTokenListener).toBeDefined()
       expect(
-        passwordUpdateTokenListener.handleUpdatePasswordTokenEvent
+        passwordUpdateTokenListener.handleRecoverPasswordTokenEvent
       ).toBeDefined()
     })
 
     it('should to send a email successfully', async () => {
-      const payload = new UpdatePasswordTokenEvent(
+      const payload = new RecoverPasswordTokenEvent(
         'test@test.com',
         'John Due',
         'token'
       )
 
       await expect(
-        passwordUpdateTokenListener.handleUpdatePasswordTokenEvent(payload)
+        passwordUpdateTokenListener.handleRecoverPasswordTokenEvent(payload)
       ).resolves.not.toThrow()
 
       expect(
@@ -71,7 +71,11 @@ describe('PasswordUpdateTokenListener', () => {
       expect(
         composerServiceMock.composeRequestPasswordToken
       ).toHaveBeenCalledWith(
-        new UpdatePasswordTokenEvent(payload.email, payload.name, payload.token)
+        new RecoverPasswordTokenEvent(
+          payload.email,
+          payload.name,
+          payload.token
+        )
       )
 
       expect(emailServiceMock.send).toHaveBeenCalledTimes(1)

@@ -1,7 +1,7 @@
 import { generateRandomNumber } from 'src/auth/utilities'
 import { generateUUID } from 'src/shared/utilities'
 
-export class UpdatePasswordToken {
+export class RecoverPasswordToken {
   private readonly _id: string
   private readonly _token: number
   private readonly _userId: string
@@ -22,12 +22,12 @@ export class UpdatePasswordToken {
   public static create(
     userId: string,
     expiresInMinutes = 15
-  ): UpdatePasswordToken {
+  ): RecoverPasswordToken {
     const id = generateUUID()
     const token = generateRandomNumber(6, 6)
     const expiresAt = new Date()
     expiresAt.setMinutes(expiresAt.getMinutes() + expiresInMinutes)
-    return new UpdatePasswordToken(id, token, userId, expiresAt)
+    return new RecoverPasswordToken(id, token, userId, expiresAt)
   }
 
   public static fromPersistence(data: {
@@ -35,8 +35,8 @@ export class UpdatePasswordToken {
     token: number
     userId: string
     expiresAt: Date
-  }): UpdatePasswordToken {
-    return new UpdatePasswordToken(
+  }): RecoverPasswordToken {
+    return new RecoverPasswordToken(
       data.id,
       data.token,
       data.userId,

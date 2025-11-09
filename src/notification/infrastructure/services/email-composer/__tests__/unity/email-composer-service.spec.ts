@@ -1,6 +1,6 @@
 import { ActivationEmailPayload } from 'src/notification/domain/types'
 import { EmailComposerService } from '../../email-composer.service'
-import { UpdatePasswordTokenEvent } from 'src/shared/contracts'
+import { RecoverPasswordTokenEvent } from 'src/shared/contracts'
 
 describe('EmailComposerService', () => {
   let service: EmailComposerService
@@ -64,7 +64,7 @@ describe('EmailComposerService', () => {
     })
 
     it('should correctly embed link and username into the email body', () => {
-      const payload: UpdatePasswordTokenEvent = {
+      const payload: RecoverPasswordTokenEvent = {
         name: 'John Doe',
         email: 'test@test.com',
         token: '123',

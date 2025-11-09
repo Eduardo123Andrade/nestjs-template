@@ -9,14 +9,14 @@ import {
 import { ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger'
 import {
   ActiveUserUseCase,
-  RequestUpdatePasswordTokenUseCase,
+  RequestRecoverPasswordTokenUseCase,
   ResendActiveUserTokenUseCase,
   SignInUseCase,
   SignUpUseCase,
   UpdatePasswordUseCase,
 } from 'src/auth/application'
 import {
-  RequestUpdatePasswordTokenResponse,
+  RequestRecoverPasswordTokenResponse,
   SignInResponse,
   UpdatePasswordResponse,
 } from 'src/auth/application/dtos'
@@ -25,7 +25,7 @@ import {
   ActiveUserDto,
   CreateUserDto,
   LoginUserDTO,
-  RequestUpdatePasswordTokenDTO,
+  RequestRecoverPasswordTokenDTO,
   ResendTokenRequestDto,
   UpdatePasswordDTO,
 } from '../dtos'
@@ -43,7 +43,7 @@ export class AuthController {
     private readonly activeUserUseCase: ActiveUserUseCase,
     private readonly signInUseCase: SignInUseCase,
     private readonly updatePasswordUseCase: UpdatePasswordUseCase,
-    private readonly requestUpdatePasswordTokenUseCase: RequestUpdatePasswordTokenUseCase
+    private readonly requestRecoverPasswordTokenUseCase: RequestRecoverPasswordTokenUseCase
   ) {}
 
   @HttpCode(HttpStatus.CREATED)
@@ -173,22 +173,22 @@ export class AuthController {
     description: 'Sends a password reset token to the user email',
   })
   @ApiBody({
-    type: RequestUpdatePasswordTokenDTO,
+    type: RequestRecoverPasswordTokenDTO,
   })
   @ApiResponse({
     status: HttpStatus.CREATED,
     description: 'Password reset token created and sent',
-    type: RequestUpdatePasswordTokenResponse,
+    type: RequestRecoverPasswordTokenResponse,
   })
   @ApiResponse({
     status: HttpStatus.BAD_REQUEST,
     description: 'Malformed email',
   })
-  @Post('request-update-password-token')
-  async requestUpdatePasswordToken(
-    @Body() requestPasswordToken: RequestUpdatePasswordTokenDTO
-  ): Promise<HttpResponseDto<RequestUpdatePasswordTokenResponse>> {
-    await this.requestUpdatePasswordTokenUseCase.execute(requestPasswordToken)
+  @Post('request-recover-password-token')
+  async requestRecoverPasswordToken(
+    @Body() requestPasswordToken: RequestRecoverPasswordTokenDTO
+  ): Promise<HttpResponseDto<RequestRecoverPasswordTokenResponse>> {
+    await this.requestRecoverPasswordTokenUseCase.execute(requestPasswordToken)
     return {
       data: { sent: true },
       message: 'Sent token to email',

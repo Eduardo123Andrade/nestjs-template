@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger'
 
-export class RequestUpdatePasswordTokenResponse {
+export class RequestRecoverPasswordTokenResponse {
   @ApiProperty({
     description:
       'Indicates whether the password reset token email was successfully sent',

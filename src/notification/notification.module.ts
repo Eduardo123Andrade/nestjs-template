@@ -5,7 +5,7 @@ import { MailerModule } from '@nestjs-modules/mailer'
 import { EmailComposerService, MailService } from './infrastructure/services'
 import { EMAIL_SERVICE_TOKEN } from './domain/interfaces/'
 import {
-  PasswordUpdateTokenListener,
+  RecoverPasswordTokenListener,
   ResendActivationTokenListener,
   UserCreatedListener,
 } from './listener'
@@ -46,7 +46,7 @@ import { EventEmitterModule } from '@nestjs/event-emitter'
     UserCreatedListener,
     EmailComposerService,
     ResendActivationTokenListener,
-    PasswordUpdateTokenListener,
+    RecoverPasswordTokenListener,
     MailService,
     { provide: EMAIL_SERVICE_TOKEN, useClass: MailService },
   ],

@@ -1,10 +1,10 @@
 import { isValidUuidV7 } from 'src/shared/utilities'
-import { UpdatePasswordToken } from 'src/auth/domain/entities'
+import { RecoverPasswordToken } from 'src/auth/domain/entities'
 
-describe('UpdatePasswordToken Entity', () => {
-  it('should create a valid UpdatePasswordToken', () => {
+describe('RecoverPasswordToken Entity', () => {
+  it('should create a valid RecoverPasswordToken', () => {
     const userId = 'user-uuid-123'
-    const tokenEntity = UpdatePasswordToken.create(userId)
+    const tokenEntity = RecoverPasswordToken.create(userId)
 
     const isValidUUID = isValidUuidV7(tokenEntity.id)
     expect(tokenEntity).toBeDefined()
@@ -19,7 +19,7 @@ describe('UpdatePasswordToken Entity', () => {
     const userId = 'user-uuid-123'
     const expiresInMinutes = 15
     const beforeCreation = new Date()
-    const tokenEntity = UpdatePasswordToken.create(userId, expiresInMinutes)
+    const tokenEntity = RecoverPasswordToken.create(userId, expiresInMinutes)
     const afterCreation = new Date()
 
     expect(tokenEntity.expiresAt.getMinutes()).toBe(
@@ -36,7 +36,7 @@ describe('UpdatePasswordToken Entity', () => {
   it('should default expiration time to 15 minutes if not specified', () => {
     const userId = 'user-uuid-123'
     const beforeCreation = new Date()
-    const tokenEntity = UpdatePasswordToken.create(userId)
+    const tokenEntity = RecoverPasswordToken.create(userId)
     const afterCreation = new Date()
 
     expect(tokenEntity.expiresAt.getMinutes()).toBe(
@@ -51,7 +51,7 @@ describe('UpdatePasswordToken Entity', () => {
   })
 
   describe('fromPersistence', () => {
-    it('should create an UpdatePasswordToken from persistence data', () => {
+    it('should create an RecoverPasswordToken from persistence data', () => {
       const persistenceData = {
         id: 'token-uuid-123',
         token: 123456,
@@ -59,7 +59,7 @@ describe('UpdatePasswordToken Entity', () => {
         expiresAt: new Date(Date.now() + 3600 * 1000), // 1 hour from now
       }
 
-      const tokenEntity = UpdatePasswordToken.fromPersistence(persistenceData)
+      const tokenEntity = RecoverPasswordToken.fromPersistence(persistenceData)
 
       expect(tokenEntity).toBeDefined()
       expect(tokenEntity.id).toBe(persistenceData.id)

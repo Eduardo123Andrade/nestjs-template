@@ -2,4 +2,4 @@ export { PrismaActiveUserTokenRepository } from './prisma-active-user-token.repo
 export { PrismaLookupUserStatusRepository } from './prisma-lookup-user-status.repository'
 export { PrismaUserRepository } from './prisma-user.repository'
 export * from './services'
-export { PrismaUpdatePasswordTokenRepository } from './prisma-update-password-token.repository'
+export { PrismaRecoverPasswordTokenRepository } from './prisma-recover-password-token.repository'

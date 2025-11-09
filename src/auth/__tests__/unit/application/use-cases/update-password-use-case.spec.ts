@@ -4,7 +4,7 @@ import { UpdatePasswordUseCase } from 'src/auth/application'
 import {
   AUTH_REPOSITORY_TOKEN,
   HASH_PASSWORD_TOKEN,
-  UPDATE_PASSWORD_TOKEN_SERVICE,
+  RECOVER_PASSWORD_TOKEN_SERVICE,
 } from 'src/auth/domain/interfaces'
 import {
   ExpiredToken,
@@ -40,7 +40,7 @@ const hashPasswordMock = {
   hash: jest.fn().mockResolvedValue(HASHED_PASSWORD),
 }
 
-const updatePasswordTokenServiceMock = {
+const recoverPasswordTokenServiceMock = {
   validateToken: jest.fn(),
 }
 
@@ -63,8 +63,8 @@ describe('UpdatePasswordUseCase', () => {
           useValue: hashPasswordMock,
         },
         {
-          provide: UPDATE_PASSWORD_TOKEN_SERVICE,
-          useValue: updatePasswordTokenServiceMock,
+          provide: RECOVER_PASSWORD_TOKEN_SERVICE,
+          useValue: recoverPasswordTokenServiceMock,
         },
       ],
     }).compile()
@@ -174,7 +174,7 @@ describe('UpdatePasswordUseCase', () => {
     })
 
     it('should throw ExpiredTokenError when pass the expired date', async () => {
-      updatePasswordTokenServiceMock.validateToken.mockRejectedValueOnce(
+      recoverPasswordTokenServiceMock.validateToken.mockRejectedValueOnce(
         new ExpiredToken()
       )
 
@@ -187,7 +187,7 @@ describe('UpdatePasswordUseCase', () => {
     })
 
     it('should throw InvalidCredential it the token dont belong a this user', async () => {
-      updatePasswordTokenServiceMock.validateToken.mockRejectedValueOnce(
+      recoverPasswordTokenServiceMock.validateToken.mockRejectedValueOnce(
         new InvalidCredential()
       )
 

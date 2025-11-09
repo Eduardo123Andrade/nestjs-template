@@ -23,11 +23,11 @@ model User {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  status               UserStatus             @relation(fields: [statusId], references: [id])
-  ActiveUserToken      ActiveUserToken[]
-  SessionToken         SessionToken[]
-  Auction              Auction[]
-  RecoverPasswordToken RecoverPasswordToken[]
+  status                UserStatus             @relation(fields: [statusId], references: [id])
+  activeUserToken       ActiveUserToken[]
+  sessionTokens         SessionToken[]
+  Auction               Auction[]
+  recoverPasswordTokens RecoverPasswordToken[]
 
   @@map("users")
 }
@@ -46,8 +46,9 @@ model ActiveUserToken {
   id        String   @id @default(uuid())
   token     String
   userId    String   @map("user_id")
+  expiresAt DateTime @map("expires_at")
   createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  updatedAt DateTime @default(now()) @map("updated_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -162,14 +163,14 @@ model Image {
 }
 
 model RecoverPasswordToken {
-  id        String   @id @default(uuid())
+  id        String   @id @default(uuid(7))
   token     String
   userId    String   @map("user_id")
-  isValid   Boolean  @default(true)
+  expiresAt DateTime @map("expires_at")
   createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  updatedAt DateTime @default(now()) @map("updated_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@map("recover_password_token")
+  @@map("update_password_token")
 }

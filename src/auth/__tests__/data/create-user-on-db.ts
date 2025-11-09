@@ -42,7 +42,7 @@ export const createUserOnDb = async (
       name: user.name,
       email: user.email.value,
       password: user.password.value,
-      birthday: user.birthday,
+      birthdate: user.birthday,
       phone: user.phone,
       cpf: user.cpf,
       statusId: status.id,

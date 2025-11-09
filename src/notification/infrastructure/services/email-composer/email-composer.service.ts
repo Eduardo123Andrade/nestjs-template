@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { ActivationEmailPayload } from 'src/notification/domain/types'
-import { UpdatePasswordTokenEvent } from 'src/shared/contracts'
+import { RecoverPasswordTokenEvent } from 'src/shared/contracts'
 
 @Injectable()
 export class EmailComposerService {
@@ -23,7 +23,7 @@ export class EmailComposerService {
     return this.generateActivationEmail(payload)
   }
 
-  public composeRequestPasswordToken(payload: UpdatePasswordTokenEvent) {
+  public composeRequestPasswordToken(payload: RecoverPasswordTokenEvent) {
     const subject = 'Atualize sua senha'
 
     const htmlBody = `

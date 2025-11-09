@@ -1,48 +1,48 @@
 import { Test, TestingModule } from '@nestjs/testing'
-import { PrismaUpdatePasswordTokenRepository } from 'src/auth/infrastructure'
+import { PrismaRecoverPasswordTokenRepository } from 'src/auth/infrastructure'
 import { createMockUserOnDb } from '../../data'
 import { PrismaService } from 'src/shared/prisma/prisma.service'
-import { UpdatePasswordToken } from 'src/auth/domain/entities'
+import { RecoverPasswordToken } from 'src/auth/domain/entities'
 
-describe('PrismaUpdatePasswordTokenRepository', () => {
-  let prismaUpdatePasswordTokenRepository: PrismaUpdatePasswordTokenRepository
+describe('PrismaRecoverPasswordTokenRepository', () => {
+  let prismaRecoverPasswordTokenRepository: PrismaRecoverPasswordTokenRepository
   let prismaService: PrismaService
 
   beforeEach(async () => {
     const moduleRef: TestingModule = await Test.createTestingModule({
-      providers: [PrismaUpdatePasswordTokenRepository, PrismaService],
+      providers: [PrismaRecoverPasswordTokenRepository, PrismaService],
     }).compile()
 
-    prismaUpdatePasswordTokenRepository =
-      moduleRef.get<PrismaUpdatePasswordTokenRepository>(
-        PrismaUpdatePasswordTokenRepository
+    prismaRecoverPasswordTokenRepository =
+      moduleRef.get<PrismaRecoverPasswordTokenRepository>(
+        PrismaRecoverPasswordTokenRepository
       )
 
     prismaService = moduleRef.get<PrismaService>(PrismaService)
 
-    await prismaService.updatePasswordToken.deleteMany()
+    await prismaService.recoverPasswordToken.deleteMany()
     await prismaService.user.deleteMany()
   })
 
   it('should be defined', () => {
-    expect(prismaUpdatePasswordTokenRepository).toBeDefined()
+    expect(prismaRecoverPasswordTokenRepository).toBeDefined()
   })
 
   describe('save', () => {
     it('should be defined', () => {
-      expect(prismaUpdatePasswordTokenRepository.save).toBeDefined()
+      expect(prismaRecoverPasswordTokenRepository.save).toBeDefined()
     })
 
     it('should save an active user token', async () => {
       const user = await createMockUserOnDb(prismaService)
 
-      const updatePasswordToken = UpdatePasswordToken.create(user.id)
+      const updatePasswordToken = RecoverPasswordToken.create(user.id)
 
       await expect(
-        prismaUpdatePasswordTokenRepository.save(updatePasswordToken)
+        prismaRecoverPasswordTokenRepository.save(updatePasswordToken)
       ).resolves.not.toThrow()
 
-      const savedToken = await prismaService.updatePasswordToken.findUnique({
+      const savedToken = await prismaService.recoverPasswordToken.findUnique({
         where: { id: updatePasswordToken.id },
       })
 
@@ -57,13 +57,13 @@ describe('PrismaUpdatePasswordTokenRepository', () => {
     it('should find a token by token string', async () => {
       const user = await createMockUserOnDb(prismaService)
 
-      const updatePasswordToken = UpdatePasswordToken.create(user.id)
+      const updatePasswordToken = RecoverPasswordToken.create(user.id)
 
       await expect(
-        prismaUpdatePasswordTokenRepository.save(updatePasswordToken)
+        prismaRecoverPasswordTokenRepository.save(updatePasswordToken)
       ).resolves.not.toThrow()
 
-      const foundToken = await prismaUpdatePasswordTokenRepository.findByToken(
+      const foundToken = await prismaRecoverPasswordTokenRepository.findByToken(
         `${updatePasswordToken.token}`
       )
 
@@ -77,7 +77,7 @@ describe('PrismaUpdatePasswordTokenRepository', () => {
 
     it('should return null if token not found', async () => {
       const foundToken =
-        await prismaUpdatePasswordTokenRepository.findByToken(
+        await prismaRecoverPasswordTokenRepository.findByToken(
           'non-existing-token'
         )
       expect(foundToken).toBeNull()

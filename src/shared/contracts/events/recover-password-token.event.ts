@@ -1,4 +1,4 @@
-export class UpdatePasswordTokenEvent {
+export class RecoverPasswordTokenEvent {
   constructor(
     public readonly email: string,
 

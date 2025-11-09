@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing'
 import {
   ActiveUserUseCase,
-  RequestUpdatePasswordTokenUseCase,
+  RequestRecoverPasswordTokenUseCase,
   ResendActiveUserTokenUseCase,
   SignInUseCase,
   SignUpUseCase,
@@ -71,7 +71,7 @@ const updatePasswordUseCaseMock = {
   execute: jest.fn(),
 }
 
-const requestUpdatePasswordTokenUseCaseMock = {
+const requestRecoverPasswordTokenUseCaseMock = {
   execute: jest.fn(),
 }
 
@@ -100,8 +100,8 @@ describe('AuthController', () => {
           useValue: updatePasswordUseCaseMock,
         },
         {
-          provide: RequestUpdatePasswordTokenUseCase,
-          useValue: requestUpdatePasswordTokenUseCaseMock,
+          provide: RequestRecoverPasswordTokenUseCase,
+          useValue: requestRecoverPasswordTokenUseCaseMock,
         },
       ],
     }).compile()
@@ -303,56 +303,56 @@ describe('AuthController', () => {
     })
   })
 
-  describe('requestUpdatePasswordToken', () => {
+  describe('requestRecoverPasswordToken', () => {
     it('should be defined', () => {
       expect(controller).toBeDefined()
-      expect(controller.requestUpdatePasswordToken).toBeDefined()
+      expect(controller.requestRecoverPasswordToken).toBeDefined()
     })
 
     it('should return successful message if the token was created', async () => {
       const email = 'test@test.com'
-      const result = await controller.requestUpdatePasswordToken({ email })
+      const result = await controller.requestRecoverPasswordToken({ email })
 
       expect(result).toBeDefined()
       expect(result).toHaveProperty('message')
       expect(result.data).toBeDefined()
       expect(result.data?.sent).toBe(true)
       expect(result.message).toBe('Sent token to email')
-      expect(requestUpdatePasswordTokenUseCaseMock.execute).toHaveBeenCalled()
+      expect(requestRecoverPasswordTokenUseCaseMock.execute).toHaveBeenCalled()
       expect(
-        requestUpdatePasswordTokenUseCaseMock.execute
+        requestRecoverPasswordTokenUseCaseMock.execute
       ).toHaveBeenCalledWith({ email })
     })
 
     it('should throw InvalidEmailFormatError if pass invalid email', async () => {
       const invalidData = { email: 'invalid-email' }
 
-      requestUpdatePasswordTokenUseCaseMock.execute.mockRejectedValueOnce(
+      requestRecoverPasswordTokenUseCaseMock.execute.mockRejectedValueOnce(
         new InvalidEmailFormatError()
       )
 
       await expect(
-        controller.requestUpdatePasswordToken(invalidData)
+        controller.requestRecoverPasswordToken(invalidData)
       ).rejects.toThrow(InvalidEmailFormatError)
 
       expect(
-        requestUpdatePasswordTokenUseCaseMock.execute
+        requestRecoverPasswordTokenUseCaseMock.execute
       ).toHaveBeenCalledTimes(1)
     })
 
     it('should throw UserNotFound error if pass a unexistence email', async () => {
       const invalidData = { email: 'test1@test.com' }
 
-      requestUpdatePasswordTokenUseCaseMock.execute.mockRejectedValueOnce(
+      requestRecoverPasswordTokenUseCaseMock.execute.mockRejectedValueOnce(
         new UserNotFound('User not found')
       )
 
       await expect(
-        controller.requestUpdatePasswordToken(invalidData)
+        controller.requestRecoverPasswordToken(invalidData)
       ).rejects.toThrow(UserNotFound)
 
       expect(
-        requestUpdatePasswordTokenUseCaseMock.execute
+        requestRecoverPasswordTokenUseCaseMock.execute
       ).toHaveBeenCalledTimes(1)
     })
   })

@@ -1,16 +1,16 @@
 import { PrismaService } from 'src/shared/prisma/prisma.service'
-import { UpdatePasswordToken } from '../domain/entities'
-import { IUpdatePasswordTokenRepository } from '../domain/interfaces'
+import { RecoverPasswordToken } from '../domain/entities'
+import { IRecoverPasswordTokenRepository } from '../domain/interfaces'
 import { Injectable } from '@nestjs/common'
 
 @Injectable()
-export class PrismaUpdatePasswordTokenRepository
-  implements IUpdatePasswordTokenRepository
+export class PrismaRecoverPasswordTokenRepository
+  implements IRecoverPasswordTokenRepository
 {
   constructor(private readonly prismaService: PrismaService) {}
 
-  async save(token: UpdatePasswordToken): Promise<void> {
-    await this.prismaService.updatePasswordToken.create({
+  async save(token: RecoverPasswordToken): Promise<void> {
+    await this.prismaService.recoverPasswordToken.create({
       data: {
         id: token.id,
         token: `${token.token}`,
@@ -20,8 +20,8 @@ export class PrismaUpdatePasswordTokenRepository
     })
   }
 
-  async findByToken(tokenString: string): Promise<UpdatePasswordToken | null> {
-    const foundedToken = await this.prismaService.updatePasswordToken.findFirst(
+  async findByToken(tokenString: string): Promise<RecoverPasswordToken | null> {
+    const foundedToken = await this.prismaService.recoverPasswordToken.findFirst(
       {
         where: { token: tokenString },
       }
@@ -31,7 +31,7 @@ export class PrismaUpdatePasswordTokenRepository
       return null
     }
 
-    return UpdatePasswordToken.fromPersistence({
+    return RecoverPasswordToken.fromPersistence({
       id: foundedToken.id,
       token: Number(foundedToken.token),
       userId: foundedToken.userId,

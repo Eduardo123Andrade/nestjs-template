@@ -1,8 +1,8 @@
-import { UpdatePasswordTokenEvent } from 'src/shared/contracts'
+import { RecoverPasswordTokenEvent } from 'src/shared/contracts'
 
-describe('UpdatePasswordTokenEvent Contract', () => {
+describe('RecoverPasswordTokenEvent Contract', () => {
   it('should be defined', () => {
-    expect(UpdatePasswordTokenEvent).toBeDefined()
+    expect(RecoverPasswordTokenEvent).toBeDefined()
   })
 
   it('should correctly construct the event payload', () => {
@@ -10,9 +10,9 @@ describe('UpdatePasswordTokenEvent Contract', () => {
     const name = 'Alice'
     const token = 'xyz-token'
 
-    const event = new UpdatePasswordTokenEvent(email, name, token)
+    const event = new RecoverPasswordTokenEvent(email, name, token)
 
-    expect(event).toBeInstanceOf(UpdatePasswordTokenEvent)
+    expect(event).toBeInstanceOf(RecoverPasswordTokenEvent)
     expect(event.email).toBe(email)
     expect(event.token).toBe(token)
   })

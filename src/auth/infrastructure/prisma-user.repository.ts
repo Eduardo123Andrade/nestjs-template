@@ -34,7 +34,7 @@ export class PrismaUserRepository implements IAuthRepository {
     }
 
     const foundedUser = User.fromPersisted({
-      birthday: user.birthday,
+      birthday: user.birthdate,
       email: EmailVo.create(user.email),
       id: user.id,
       name: user.name,
@@ -49,15 +49,17 @@ export class PrismaUserRepository implements IAuthRepository {
 
   async save(user: User, activeToken: ActiveUserToken): Promise<void> {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { status, ...data } = user.toPersistence()
+    const { status, birthday, ...data } = user.toPersistence()
 
-    const userStatusId =
-      await this.prismaLookupUserStatusRepository.getIdByStatus(user.status)
+    const statusId = await this.prismaLookupUserStatusRepository.getIdByStatus(
+      user.status
+    )
 
     await this.prismaService.user.create({
       data: {
         ...data,
-        userStatusId,
+        birthdate: birthday,
+        statusId,
         activeUserToken: {
           create: {
             id: activeToken.id,
@@ -73,17 +75,16 @@ export class PrismaUserRepository implements IAuthRepository {
   }
 
   async activateUser(id: string): Promise<void> {
-    const userStatusId =
-      await this.prismaLookupUserStatusRepository.getIdByStatus(
-        UserStatusEnum.ACTIVE
-      )
+    const statusId = await this.prismaLookupUserStatusRepository.getIdByStatus(
+      UserStatusEnum.ACTIVE
+    )
 
     await this.prismaService.user.update({
       where: {
         id,
       },
       data: {
-        userStatusId,
+        statusId,
       },
     })
   }
@@ -103,7 +104,7 @@ export class PrismaUserRepository implements IAuthRepository {
     }
 
     const foundedUser = User.fromPersisted({
-      birthday: user.birthday,
+      birthday: user.birthdate,
       email: EmailVo.create(user.email),
       id: user.id,
       name: user.name,

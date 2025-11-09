@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common'
 import { ConfigModule, type ConfigType } from '@nestjs/config'
 import {
   ActiveUserUseCase,
-  RequestUpdatePasswordTokenUseCase,
+  RequestRecoverPasswordTokenUseCase,
   ResendActiveUserTokenUseCase,
   SignInUseCase,
   SignUpUseCase,
@@ -16,8 +16,8 @@ import {
   AUTH_TOKEN_SERVICE_TOKEN,
   HASH_PASSWORD_TOKEN,
   STATUS_LOOKUP_TOKEN,
-  UPDATE_PASSWORD_TOKEN_REPOSITORY_TOKEN,
-  UPDATE_PASSWORD_TOKEN_SERVICE,
+  RECOVER_PASSWORD_TOKEN_REPOSITORY_TOKEN,
+  RECOVER_PASSWORD_TOKEN_SERVICE,
 } from './domain/interfaces'
 import {
   ActiveUserTokenService,
@@ -25,13 +25,13 @@ import {
   JwtService,
   PrismaActiveUserTokenRepository,
   PrismaLookupUserStatusRepository,
-  PrismaUpdatePasswordTokenRepository,
+  PrismaRecoverPasswordTokenRepository,
   PrismaUserRepository,
 } from './infrastructure'
 import { AuthController } from './presentation'
 
 import { JwtModule } from '@nestjs/jwt'
-import { UpdatePasswordTokenService } from './infrastructure/services/update-password-token.service'
+import { RecoverPasswordTokenService } from './infrastructure/services/recover-password-token.service'
 
 @Module({
   imports: [
@@ -57,8 +57,8 @@ import { UpdatePasswordTokenService } from './infrastructure/services/update-pas
     SignInUseCase,
     BcryptHashPassword,
     UpdatePasswordUseCase,
-    RequestUpdatePasswordTokenUseCase,
-    UpdatePasswordTokenService,
+    RequestRecoverPasswordTokenUseCase,
+    RecoverPasswordTokenService,
     {
       provide: AUTH_REPOSITORY_TOKEN,
       useClass: PrismaUserRepository,
@@ -84,12 +84,12 @@ import { UpdatePasswordTokenService } from './infrastructure/services/update-pas
       useClass: ActiveUserTokenService,
     },
     {
-      provide: UPDATE_PASSWORD_TOKEN_REPOSITORY_TOKEN,
-      useClass: PrismaUpdatePasswordTokenRepository,
+      provide: RECOVER_PASSWORD_TOKEN_REPOSITORY_TOKEN,
+      useClass: PrismaRecoverPasswordTokenRepository,
     },
     {
-      provide: UPDATE_PASSWORD_TOKEN_SERVICE,
-      useClass: UpdatePasswordTokenService,
+      provide: RECOVER_PASSWORD_TOKEN_SERVICE,
+      useClass: RecoverPasswordTokenService,
     },
   ],
   controllers: [AuthController],

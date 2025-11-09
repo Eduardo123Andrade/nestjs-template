@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger'
 import { IsEmail, IsNotEmpty } from 'class-validator'
 
-export class RequestUpdatePasswordTokenDTO {
+export class RequestRecoverPasswordTokenDTO {
   @IsEmail()
   @IsNotEmpty()
   @ApiProperty({

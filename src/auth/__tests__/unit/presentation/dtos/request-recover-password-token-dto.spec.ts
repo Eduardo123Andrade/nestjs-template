@@ -1,19 +1,19 @@
 import { plainToInstance } from 'class-transformer'
 import { validate } from 'class-validator'
-import { RequestUpdatePasswordTokenDTO } from 'src/auth/presentation/dtos'
+import { RequestRecoverPasswordTokenDTO } from 'src/auth/presentation/dtos'
 
 const VALID_INPUT = {
   email: 'test@test.com',
 }
 
-describe('RequestUpdatePasswordTokenDTO', () => {
+describe('RequestRecoverPasswordTokenDTO', () => {
   it('should be defined', () => {
-    expect(RequestUpdatePasswordTokenDTO).toBeDefined()
+    expect(RequestRecoverPasswordTokenDTO).toBeDefined()
   })
 
   it('should pass validation with a complete and valid payload', async () => {
     const dtoInstance = plainToInstance(
-      RequestUpdatePasswordTokenDTO,
+      RequestRecoverPasswordTokenDTO,
       VALID_INPUT
     )
 
@@ -24,7 +24,7 @@ describe('RequestUpdatePasswordTokenDTO', () => {
 
   describe('email validation', () => {
     it('should throw a error if the token is not given', async () => {
-      const dtoInstance = plainToInstance(RequestUpdatePasswordTokenDTO, {
+      const dtoInstance = plainToInstance(RequestRecoverPasswordTokenDTO, {
         ...VALID_INPUT,
         email: undefined,
       })
@@ -34,7 +34,7 @@ describe('RequestUpdatePasswordTokenDTO', () => {
     })
 
     it('should throw a error if the token is empty', async () => {
-      const dtoInstance = plainToInstance(RequestUpdatePasswordTokenDTO, {
+      const dtoInstance = plainToInstance(RequestRecoverPasswordTokenDTO, {
         ...VALID_INPUT,
         email: '',
       })
@@ -44,7 +44,7 @@ describe('RequestUpdatePasswordTokenDTO', () => {
     })
 
     it('should throw a error if the token dont have 6 digits', async () => {
-      const dtoInstance = plainToInstance(RequestUpdatePasswordTokenDTO, {
+      const dtoInstance = plainToInstance(RequestRecoverPasswordTokenDTO, {
         ...VALID_INPUT,
         email: 'test',
       })

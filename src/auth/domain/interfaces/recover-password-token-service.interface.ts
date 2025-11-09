@@ -1,10 +1,10 @@
-import { UpdatePasswordToken } from '../entities'
+import { RecoverPasswordToken } from '../entities'
 
-export const UPDATE_PASSWORD_TOKEN_SERVICE = Symbol(
-  'IUpdatePasswordTokenService'
+export const RECOVER_PASSWORD_TOKEN_SERVICE = Symbol(
+  'IRecoverPasswordTokenService'
 )
-export interface IUpdatePasswordTokenService {
-  create: (userId: string) => Promise<UpdatePasswordToken>
-  find: (token: string) => Promise<UpdatePasswordToken>
-  validateToken: (userId: string, token: string) => Promise<UpdatePasswordToken>
+export interface IRecoverPasswordTokenService {
+  create: (userId: string) => Promise<RecoverPasswordToken>
+  find: (token: string) => Promise<RecoverPasswordToken>
+  validateToken: (userId: string, token: string) => Promise<RecoverPasswordToken>
 }

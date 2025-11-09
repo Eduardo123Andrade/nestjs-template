@@ -1,5 +1,5 @@
 /* eslint-disable no-extra-boolean-cast */
-import { UpdatePasswordToken, User } from 'src/auth/domain/entities'
+import { RecoverPasswordToken, User } from 'src/auth/domain/entities'
 import { PrismaService } from 'src/shared/prisma/prisma.service'
 
 const generateExpireAt = (timeInSeconds: number) => {
@@ -8,18 +8,18 @@ const generateExpireAt = (timeInSeconds: number) => {
   return date
 }
 
-export const createUpdatePasswordTokenOnDb = async (
+export const createRecoverPasswordTokenOnDb = async (
   user: User,
   prismaService: PrismaService,
   expireTimeInSeconds?: number
 ) => {
-  const token = UpdatePasswordToken.create(user.id)
+  const token = RecoverPasswordToken.create(user.id)
 
   const expiresAt = !!expireTimeInSeconds
     ? generateExpireAt(expireTimeInSeconds)
     : token.expiresAt
 
-  await prismaService.updatePasswordToken.create({
+  await prismaService.recoverPasswordToken.create({
     data: {
       expiresAt: expiresAt,
       token: `${token.token}`,

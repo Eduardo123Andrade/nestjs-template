@@ -5,7 +5,7 @@ import { Test, TestingModule } from '@nestjs/testing'
 import { AppModule } from 'src/app.module'
 import {
   activeUserOnDb,
-  createUpdatePasswordTokenOnDb,
+  createRecoverPasswordTokenOnDb,
   createUserOnDb,
   findUserByIdOnDb,
 } from 'src/auth/__tests__/data'
@@ -21,6 +21,7 @@ const MOCK_USER = {
   birthday: '1990-01-01T00:00:00.000Z',
   phone: '1234567890',
   surname: 'Doe',
+  cpf: '11144477735',
 }
 
 const mockMailerTransport = {
@@ -77,11 +78,11 @@ describe('AuthController (e2e)', () => {
 
       const savedUser = await prismaService.user.findUnique({
         where: { email: MOCK_USER.email },
-        include: { userStatus: true },
+        include: { status: true },
       })
 
       expect(savedUser).toBeDefined()
-      expect(savedUser?.userStatus.description).toBe('INACTIVE')
+      expect(savedUser?.status.description).toBe('INACTIVE')
       expect(mockMailerTransport.sendMail).toHaveBeenCalledTimes(1)
     })
 
@@ -143,11 +144,11 @@ describe('AuthController (e2e)', () => {
 
       const savedUser = await prismaService.user.findUnique({
         where: { email: MOCK_USER.email },
-        include: { userStatus: true },
+        include: { status: true },
       })
 
       expect(savedUser).toBeDefined()
-      expect(savedUser?.userStatus.description).toBe('INACTIVE')
+      expect(savedUser?.status.description).toBe('INACTIVE')
 
       const savedToken = await prismaService.activeUserToken.findFirst({
         where: { userId: savedUser?.id },
@@ -161,11 +162,11 @@ describe('AuthController (e2e)', () => {
 
       const updatedUser = await prismaService.user.findFirst({
         where: { id: savedUser?.id },
-        include: { userStatus: true },
+        include: { status: true },
       })
 
       expect(updatedUser).toBeDefined()
-      expect(updatedUser?.userStatus.description).toBe('ACTIVE')
+      expect(updatedUser?.status.description).toBe('ACTIVE')
     })
 
     it('/auth/active-user (PATCH) should return 404 Not Found for not found user', async () => {
@@ -177,7 +178,7 @@ describe('AuthController (e2e)', () => {
 
       const savedUser = await prismaService.user.findUnique({
         where: { email: MOCK_USER.email },
-        include: { userStatus: true },
+        include: { status: true },
       })
 
       const savedToken = await prismaService.activeUserToken.findFirst({
@@ -202,7 +203,7 @@ describe('AuthController (e2e)', () => {
 
       const savedUser = await prismaService.user.findUnique({
         where: { email: MOCK_USER.email },
-        include: { userStatus: true },
+        include: { status: true },
       })
 
       await request(app.getHttpServer())
@@ -282,8 +283,8 @@ describe('AuthController (e2e)', () => {
     })
   })
 
-  describe('/auth/request-update-password-token', () => {
-    it('/auth/request-update-password-token (POST)', async () => {
+  describe('/auth/request-recover-password-token', () => {
+    it('/auth/request-recover-password-token (POST)', async () => {
       const email = 'test@test.com'
       const user = await createUserOnDb(prismaService, bcryptHashPassword, {
         email,
@@ -291,25 +292,25 @@ describe('AuthController (e2e)', () => {
       })
 
       const response = await request(app.getHttpServer())
-        .post('/auth/request-update-password-token')
+        .post('/auth/request-recover-password-token')
         .send({ email: user.email })
 
       expect(response).toBeDefined()
       expect(response.status).not.toBe(404)
     })
 
-    it('/auth/request-update-password-token (POST) should return 400 for invalid email format', async () => {
+    it('/auth/request-recover-password-token (POST) should return 400 for invalid email format', async () => {
       const response = await request(app.getHttpServer())
-        .post('/auth/request-update-password-token')
+        .post('/auth/request-recover-password-token')
         .send({ email: 'invalid-email' })
 
       expect(response.status).toBe(400)
       expect(response.body).toHaveProperty('message')
     })
 
-    it('/auth/request-update-password-token (POST) should return 404 for user not found', async () => {
+    it('/auth/request-recover-password-token (POST) should return 404 for user not found', async () => {
       const response = await request(app.getHttpServer())
-        .post('/auth/request-update-password-token')
+        .post('/auth/request-recover-password-token')
         .send({ email: 'non-exists@email.com' })
 
       expect(response.status).toBe(404)
@@ -324,7 +325,7 @@ describe('AuthController (e2e)', () => {
         password: 'StrongP@ssw0d!',
       })
 
-      const token = await createUpdatePasswordTokenOnDb(user, prismaService)
+      const token = await createRecoverPasswordTokenOnDb(user, prismaService)
 
       const newPassword = 'B1gP@ss0wrd!'
 
@@ -431,7 +432,7 @@ describe('AuthController (e2e)', () => {
           password: 'StrongP@ssw0d!',
         })
 
-        const token = await createUpdatePasswordTokenOnDb(
+        const token = await createRecoverPasswordTokenOnDb(
           user,
           prismaService,
           3

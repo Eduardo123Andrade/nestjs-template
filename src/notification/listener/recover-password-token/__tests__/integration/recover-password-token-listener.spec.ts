@@ -2,8 +2,8 @@ import { EventEmitter2, EventEmitterModule } from '@nestjs/event-emitter' // ðŸ‘
 import { Test, TestingModule } from '@nestjs/testing'
 import { EMAIL_SERVICE_TOKEN } from 'src/notification/domain/interfaces'
 import { EmailComposerService } from 'src/notification/infrastructure/services'
-import { UpdatePasswordTokenEvent } from 'src/shared/contracts'
-import { PasswordUpdateTokenListener } from '../../password-update-token.listener'
+import { RecoverPasswordTokenEvent } from 'src/shared/contracts'
+import { RecoverPasswordTokenListener } from '../../recover-password-token.listener'
 
 const MOCK_ACTIVATION_EMAIL_RESOLVE_VALUE = {
   subject: 'Ative sua conta',
@@ -20,14 +20,14 @@ const emailServiceMock = {
 }
 
 describe('PasswordUpdateTokenListener', () => {
-  let passwordUpdateTokenListener: PasswordUpdateTokenListener
+  let recoverPasswordTokenListener: RecoverPasswordTokenListener
   let eventEmitter: EventEmitter2
 
   beforeEach(async () => {
     const moduleRef: TestingModule = await Test.createTestingModule({
       imports: [EventEmitterModule.forRoot()],
       providers: [
-        PasswordUpdateTokenListener,
+        RecoverPasswordTokenListener,
         {
           provide: EmailComposerService,
           useValue: composerServiceMock,
@@ -39,37 +39,37 @@ describe('PasswordUpdateTokenListener', () => {
       ],
     }).compile()
 
-    passwordUpdateTokenListener = moduleRef.get<PasswordUpdateTokenListener>(
-      PasswordUpdateTokenListener
+    recoverPasswordTokenListener = moduleRef.get<RecoverPasswordTokenListener>(
+      RecoverPasswordTokenListener
     )
     eventEmitter = moduleRef.get<EventEmitter2>(EventEmitter2)
   })
 
   it('should be defined', () => {
-    expect(PasswordUpdateTokenListener).toBeDefined()
+    expect(RecoverPasswordTokenListener).toBeDefined()
   })
 
   describe('handleUserCreatedEvent', () => {
     it('should be defined', () => {
-      expect(passwordUpdateTokenListener).toBeDefined()
+      expect(recoverPasswordTokenListener).toBeDefined()
       expect(
-        passwordUpdateTokenListener.handleUpdatePasswordTokenEvent
+        recoverPasswordTokenListener.handleRecoverPasswordTokenEvent
       ).toBeDefined()
     })
 
     it('should successfully trigger the listener and delegate email sending when event is emitted', async () => {
-      const eventPayload = new UpdatePasswordTokenEvent(
+      const eventPayload = new RecoverPasswordTokenEvent(
         'test.user@event.com',
         'Bob',
         'token-xyz'
       )
       const listenerSpy = jest.spyOn(
-        passwordUpdateTokenListener,
-        'handleUpdatePasswordTokenEvent'
+        recoverPasswordTokenListener,
+        'handleRecoverPasswordTokenEvent'
       )
 
-      eventEmitter.once('user.created', (data: UpdatePasswordTokenEvent) => {
-        passwordUpdateTokenListener.handleUpdatePasswordTokenEvent(data)
+      eventEmitter.once('user.created', (data: RecoverPasswordTokenEvent) => {
+        recoverPasswordTokenListener.handleRecoverPasswordTokenEvent(data)
       })
 
       eventEmitter.emit('user.created', eventPayload)

@@ -20,7 +20,7 @@ export const activeUserOnDb = async (
 
   await prismaService.user.update({
     where: { id: user.id },
-    data: { userStatusId: status.id },
+    data: { statusId: status.id },
   })
 
   user.activeUser()

@@ -19,7 +19,7 @@ export const findUserByIdOnDb = async (
   }
 
   const foundedUser = User.fromPersisted({
-    birthday: user.birthday,
+    birthday: user.birthdate,
     email: EmailVo.create(user.email),
     id: user.id,
     name: user.name,

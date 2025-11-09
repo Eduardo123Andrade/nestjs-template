@@ -28,11 +28,11 @@ export {
 } from './auth-token-service.interface'
 
 export {
-  UPDATE_PASSWORD_TOKEN_SERVICE,
-  type IUpdatePasswordTokenService,
-} from './update-password-token-service.interface'
+  RECOVER_PASSWORD_TOKEN_SERVICE,
+  type IRecoverPasswordTokenService,
+} from './recover-password-token-service.interface'
 
 export {
-  UPDATE_PASSWORD_TOKEN_REPOSITORY_TOKEN,
-  type IUpdatePasswordTokenRepository,
-} from './update-password-token-repository.interface'
+  RECOVER_PASSWORD_TOKEN_REPOSITORY_TOKEN,
+  type IRecoverPasswordTokenRepository,
+} from './recover-password-token-repository.interface'
